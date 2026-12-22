@@ -35,6 +35,7 @@
 		9781C9452CA9E5DD00EA7662 /* WNBAGuardForwardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9781C9442CA9E5CF00EA7662 /* WNBAGuardForwardModel.swift */; };
 		9781C9472CA9E61200EA7662 /* WNBAForwardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9781C9462CA9E60200EA7662 /* WNBAForwardModel.swift */; };
 		9781C9492CA9E64F00EA7662 /* WNBAForwardCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9781C9482CA9E64700EA7662 /* WNBAForwardCenter.swift */; };
+		9786821430D5E57C000ADF3F /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9786821330D5E57C000ADF3F /* SceneDelegate.swift */; };
 		97A6B7AF205B7DCB00EA31E7 /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A6B7AE205B7DCB00EA31E7 /* Player.swift */; };
 		97A6B7B1205B7DEE00EA31E7 /* Team.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A6B7B0205B7DEE00EA31E7 /* Team.swift */; };
 		97A6B7B3205C7B6E00EA31E7 /* TradStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A6B7B2205C7B6E00EA31E7 /* TradStats.swift */; };
@@ -83,6 +84,7 @@
 		9781C9442CA9E5CF00EA7662 /* WNBAGuardForwardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WNBAGuardForwardModel.swift; sourceTree = "<group>"; };
 		9781C9462CA9E60200EA7662 /* WNBAForwardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WNBAForwardModel.swift; sourceTree = "<group>"; };
 		9781C9482CA9E64700EA7662 /* WNBAForwardCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WNBAForwardCenter.swift; sourceTree = "<group>"; };
+		9786821330D5E57C000ADF3F /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		97A6B7AE205B7DCB00EA31E7 /* Player.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
 		97A6B7B0205B7DEE00EA31E7 /* Team.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Team.swift; sourceTree = "<group>"; };
 		97A6B7B2205C7B6E00EA31E7 /* TradStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradStats.swift; sourceTree = "<group>"; };
@@ -161,6 +163,7 @@
 				974437162050ACB6008BE29A /* LaunchScreen.storyboard */,
 				974437192050ACB6008BE29A /* Info.plist */,
 				974437232054A9B1008BE29A /* Constants.swift */,
+				9786821330D5E57C000ADF3F /* SceneDelegate.swift */,
 			);
 			path = AreTheyGoodNBA;
 			sourceTree = "<group>";
@@ -377,6 +380,7 @@
 				977658AB2075B31300E98528 /* PlayerModelVC.swift in Sources */,
 				97A6B7B1205B7DEE00EA31E7 /* Team.swift in Sources */,
 				9781C9432CA9E56A00EA7662 /* WNBACenterModel.swift in Sources */,
+				9786821430D5E57C000ADF3F /* SceneDelegate.swift in Sources */,
 				97261E0620716DAD00316F52 /* PlayerStatsVC.swift in Sources */,
 				9731443F2066E2E400D357AE /* League.swift in Sources */,
 				97A6B7B3205C7B6E00EA31E7 /* TradStats.swift in Sources */,
@@ -547,7 +551,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = RD2AATF77D;
 				INFOPLIST_FILE = AreTheyGoodNBA/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.sjs.AreTheyGoodNBA;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -564,7 +568,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = RD2AATF77D;
 				INFOPLIST_FILE = AreTheyGoodNBA/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.sjs.AreTheyGoodNBA;
 				PRODUCT_NAME = "$(TARGET_NAME)";
