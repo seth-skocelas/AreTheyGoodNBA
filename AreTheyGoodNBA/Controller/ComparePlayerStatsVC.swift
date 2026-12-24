@@ -302,9 +302,7 @@ class ComparePlayerStatsVC: UIViewController {
     }
     
     @IBAction func backButtonPressed(_ sender: Any) {
-        
-        dismiss(animated: false, completion: nil)
-        
+        navigationController?.popViewController(animated: true)
     }
     
     @IBAction func segmentChanged(_ sender: Any) {

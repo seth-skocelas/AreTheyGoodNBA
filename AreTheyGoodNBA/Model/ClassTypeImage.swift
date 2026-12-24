@@ -37,7 +37,7 @@ class ClassTypeImage {
         _team = team
         
         WebService.instance.teamGroup.enter()
-        WebService.instance.getWebImage(urlString: getTeamImageURL(), isSVG: true) { (image) in
+        WebService.instance.getWebImage(urlString: getTeamImageURL(), isSVG: false) { (image) in
             self._image = image;
             self._imageSet = true
             WebService.instance.teamGroup.leave()
@@ -81,14 +81,19 @@ class ClassTypeImage {
     }
     
     func getTeamImageURL() -> String {
-        
+
         if let team = self._team {
-            
+
+            // The old stats.nba.com/media logo path is dead (403); ESPN's CDN serves
+            // both leagues as PNG. WNBA slugs differ from the app's abbreviations
+            // for two franchises.
+            let abbrev = team.teamAbbreviation.lowercased()
             if team.leagueName == LeagueName.WNBA
             {
-                return "\(WNBA_LOGO_URL)\(team.teamAbbreviation)\(WNBA_LOGO_INFO_URL)"
+                let slug = ["LVA": "lv", "NYL": "ny", "LAS": "la"][team.teamAbbreviation] ?? abbrev
+                return "https://a.espncdn.com/i/teamlogos/wnba/500/\(slug).png"
             }
-            return "\(BASE_LOGO_URL)\(team.teamAbbreviation)\(LOGO_INFO_URL)"
+            return "https://a.espncdn.com/i/teamlogos/nba/500/\(abbrev).png"
         }
         return ""
     }

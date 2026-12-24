@@ -4,6 +4,8 @@
 //
 //  Created by Seth Skocelas on 2/5/23.
 //  Source: stackoverflow.com/questions/27960556/loading-an-overlay-when-running-long-tasks-in-ios
+//  Modernized for the UI overhaul (Part 2): full-view dim + medium spinner + label,
+//  adaptive to light/dark. Same showOverlay/hideOverlayView API as before.
 //
 
 import Foundation
@@ -13,6 +15,7 @@ public class LoadingOverlay{
 
 var overlayView = UIView()
 var activityIndicator = UIActivityIndicatorView()
+var label = UILabel()
 
 class var shared: LoadingOverlay {
     struct Static {
@@ -22,21 +25,35 @@ class var shared: LoadingOverlay {
 }
 
     public func showOverlay(view: UIView) {
+        overlayView.backgroundColor = UIColor.black.withAlphaComponent(0.4)
+        overlayView.translatesAutoresizingMaskIntoConstraints = false
 
-        overlayView.frame = CGRectMake(0, 0, 80, 80)
-        overlayView.center = view.center
-        overlayView.backgroundColor = UIColor(white: 0x000000, alpha: 0.7)
-        overlayView.clipsToBounds = true
-        overlayView.layer.cornerRadius = 10
+        activityIndicator = UIActivityIndicatorView(activityIndicatorStyle: .medium)
+        activityIndicator.translatesAutoresizingMaskIntoConstraints = false
+        activityIndicator.startAnimating()
 
-        activityIndicator.frame = CGRectMake(0, 0, 40, 40)
-        activityIndicator.activityIndicatorViewStyle = .whiteLarge
-        activityIndicator.center = CGPointMake(overlayView.bounds.width / 2, overlayView.bounds.height / 2)
+        label = UILabel()
+        label.text = "Analyzing…"
+        label.font = Theme.Font.caption
+        label.textColor = Theme.textSecondary
+        label.translatesAutoresizingMaskIntoConstraints = false
 
-        overlayView.addSubview(activityIndicator)
+        let stack = UIStackView(arrangedSubviews: [activityIndicator, label])
+        stack.axis = .vertical
+        stack.spacing = 10
+        stack.alignment = .center
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        overlayView.addSubview(stack)
         view.addSubview(overlayView)
 
-        activityIndicator.startAnimating()
+        NSLayoutConstraint.activate([
+            overlayView.topAnchor.constraint(equalTo: view.topAnchor),
+            overlayView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            overlayView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            overlayView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            stack.centerXAnchor.constraint(equalTo: overlayView.centerXAnchor),
+            stack.centerYAnchor.constraint(equalTo: overlayView.centerYAnchor),
+        ])
     }
 
     public func hideOverlayView() {

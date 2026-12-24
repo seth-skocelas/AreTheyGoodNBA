@@ -27,7 +27,7 @@ class AppInfoVC: UIViewController {
     }
     */
     @IBAction func returnPressed(_ sender: Any) {
-        dismiss(animated: true, completion: nil)
+        navigationController?.popViewController(animated: true)
     }
     
 }

@@ -5,158 +5,235 @@
 //  Created by Seth Skocelas on 4/4/18.
 //  Copyright © 2018 Seth Skocelas. All rights reserved.
 //
+//  UI overhaul Part 5: verdict card (semantic Yes/No color), circular headshot,
+//  numbered model-line card, restyled segment. Logic unchanged.
+//
 
 import UIKit
 
 class PlayerModelVC: UIViewController {
-    
+
     var currentPlayer: Player?
     var statDuration = StatDuration.CurrentSeason
     var model: PlayerModel!
-    var optionalModel: PlayerModel!
-    var thirdModel: PlayerModel!
     var responseBuilder: PlayerModelResponse!
 
-    @IBOutlet weak var firstModelLine: UILabel!
-    @IBOutlet weak var secondModelLine: UILabel!
-    @IBOutlet weak var thridModelLine: UILabel!
-    
-    @IBOutlet weak var playerImage: UIImageView!
-    @IBOutlet weak var playerName: UILabel!
-    @IBOutlet weak var startYear: UILabel!
-    @IBOutlet weak var yearsPlayed: UILabel!
-    @IBOutlet weak var position: UILabel!
-    @IBOutlet weak var jerseyNumber: UILabel!
-    
-    @IBOutlet weak var segment: UISegmentedControl!
-    
-    @IBOutlet weak var answerLabel: UILabel!
-    
-    
+    // UI
+    private let verdictLabel = UILabel()
+    private let headshot = UIImageView()
+    private let playerNameLabel = UILabel()
+    private let metaLabel = UILabel()
+    private let firstModelLine = UILabel()
+    private let secondModelLine = UILabel()
+    private let thridModelLine = UILabel()
+    private let segment = UISegmentedControl()
+    private let checkStatsButton = UIButton(type: .system)
+    private let compareButton = UIButton(type: .system)
+
     override func viewDidLoad() {
-        
+
         super.viewDidLoad()
-        
+
+        view.backgroundColor = Theme.appBackground
+        navigationController?.setNavigationBarHidden(false, animated: false)
+        navigationItem.title = currentPlayer?.name
+
+        buildUI()
+
         WebService.instance.playerGroup.notify(queue: .main) {
-            
+
             self.setPlayerInfo()
             self.setClassTypeImage()
-            //test code below
-            
+
             if let player = self.currentPlayer {
                 self.createModel(player: player)
                 self.responseBuilder = PlayerModelResponse(model: self.model)
                 self.segment.setTitle("\(player.selectedSeason)", forSegmentAt: 0)
                 self.segment.setTitle("Career", forSegmentAt: 1)
                 self.displayResult()
-                
-                //self.model.exportStats(statDuration: StatDuration.CurrentSeason)
-                
+
             }
-            
+
+        }
+    }
+
+    // MARK: - UI
+
+    private func buildUI() {
+
+        verdictLabel.font = Theme.Font.verdict
+        verdictLabel.textAlignment = .center
+        verdictLabel.adjustsFontForContentSizeCategory = true
+        verdictLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        let verdictCard = card()
+        verdictCard.contentStack.addArrangedSubview(verdictLabel)
+
+        headshot.contentMode = .scaleAspectFill
+        headshot.clipsToBounds = true
+        headshot.layer.cornerRadius = 36
+        headshot.translatesAutoresizingMaskIntoConstraints = false
+        headshot.widthAnchor.constraint(equalToConstant: 72).isActive = true
+        headshot.heightAnchor.constraint(equalToConstant: 72).isActive = true
+
+        playerNameLabel.font = Theme.Font.cardTitle
+        playerNameLabel.textColor = Theme.textPrimary
+        playerNameLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        metaLabel.font = Theme.Font.caption
+        metaLabel.textColor = Theme.textSecondary
+        metaLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        let infoCard = card()
+        let infoRow = UIStackView(arrangedSubviews: [headshot, UIStackView(arrangedSubviews: [playerNameLabel, metaLabel])])
+        infoRow.spacing = 14
+        infoRow.alignment = .center
+        infoRow.translatesAutoresizingMaskIntoConstraints = false
+        infoCard.contentStack.addArrangedSubview(infoRow)
+
+        for line in [firstModelLine, secondModelLine, thridModelLine] {
+            line.font = Theme.Font.body
+            line.textColor = Theme.textPrimary
+            line.numberOfLines = 0
+            line.adjustsFontForContentSizeCategory = true
+            line.translatesAutoresizingMaskIntoConstraints = false
+        }
+        let modelCard = card(title: "Why")
+        modelCard.contentStack.addArrangedSubview(firstModelLine)
+        modelCard.contentStack.addArrangedSubview(secondModelLine)
+        modelCard.contentStack.addArrangedSubview(thridModelLine)
+
+        segment.insertSegment(withTitle: "", at: 0, animated: false)
+        segment.insertSegment(withTitle: "", at: 1, animated: false)
+        segment.selectedSegmentIndex = 0
+        segment.addTarget(self, action: #selector(segmentChanged), for: .valueChanged)
+        segment.translatesAutoresizingMaskIntoConstraints = false
+
+        checkStatsButton.setTitle("Check Stats", for: .normal)
+        checkStatsButton.setTitleColor(.white, for: .normal)
+        checkStatsButton.titleLabel?.font = Theme.Font.body
+        checkStatsButton.backgroundColor = Theme.accent
+        checkStatsButton.layer.cornerRadius = 12
+        checkStatsButton.translatesAutoresizingMaskIntoConstraints = false
+        checkStatsButton.addAction(UIAction { [weak self] _ in self?.checkStatsPressed() }, for: .touchUpInside)
+
+        compareButton.setTitle("Compare", for: .normal)
+        compareButton.setTitleColor(Theme.accent, for: .normal)
+        compareButton.titleLabel?.font = Theme.Font.body
+        compareButton.translatesAutoresizingMaskIntoConstraints = false
+        compareButton.addAction(UIAction { [weak self] _ in self?.comparePressed() }, for: .touchUpInside)
+
+        let stack = UIStackView(arrangedSubviews: [infoCard, segment, verdictCard, modelCard, checkStatsButton, compareButton])
+        stack.axis = .vertical
+        stack.spacing = 16
+        stack.translatesAutoresizingMaskIntoConstraints = false
+
+        let scroll = UIScrollView()
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        scroll.addSubview(stack)
+        view.addSubview(scroll)
+
+        NSLayoutConstraint.activate([
+            scroll.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            scroll.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            scroll.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+
+            stack.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor, constant: 16),
+            stack.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor, constant: 20),
+            stack.trailingAnchor.constraint(equalTo: scroll.contentLayoutGuide.trailingAnchor, constant: -20),
+            stack.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor, constant: -16),
+            stack.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor, constant: -40),
+        ])
+    }
+
+    private func card(title: String? = nil) -> CardView {
+        let card = CardView(title: title)
+        card.contentStack.translatesAutoresizingMaskIntoConstraints = false
+        return card
+    }
+
+    private func setPlayerInfo() {
+
+        if let text = currentPlayer?.name {
+            playerNameLabel.text = text
         }
 
+        var meta: [String] = []
+        if let text = currentPlayer?.position, !text.isEmpty { meta.append(text) }
+        if let text = currentPlayer?.jerseyNumber, !text.isEmpty { meta.append("#\(text)") }
+        if let number = currentPlayer?.yearsExperience { meta.append("\(number) yrs") }
+        if let text = currentPlayer?.startingYear { meta.append("since \(text)") }
+        metaLabel.text = meta.joined(separator: " · ")
     }
-    
-    func setPlayerInfo() {
-        
-        if let text =  currentPlayer?.name {
-            playerName.text = text
-        }
-        
-        if let text =  currentPlayer?.startingYear {
-            startYear.text = text
-        }
-        
-        if let number =  currentPlayer?.yearsExperience {
-            yearsPlayed.text = "\(number)"
-        }
-        
-        if let text =  currentPlayer?.jerseyNumber {
-            jerseyNumber.text = text
-        }
-        
-        if let text =  currentPlayer?.position {
-            position.text = text
-        }
-        
-        
-    }
-    
-    func setClassTypeImage() {
-        
+
+    private func setClassTypeImage() {
+
         if let player = currentPlayer {
-            self.playerImage.image = player.image.Image
-            self.playerImage.isHidden = false
+            headshot.image = player.image.Image
         }
-        
     }
-    
+
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        
+
         if segue.identifier == "toPlayerStats" {
-            
+
             if let destination = segue.destination as? PlayerStatsVC {
-                
+
                 destination.modalPresentationStyle = .fullScreen
-                
+
                 if let tuple = sender as? PlayerStatsTuple {
-                    
+
                     destination.playerStatsTuple = tuple
-                    
+
                 }
-                
+
             }
-            
+
         }
-        
+
         if segue.identifier == "toSelectFromModel" {
             if let destination = segue.destination as? MainVC {
                     destination.modalPresentationStyle = .fullScreen
                     destination.comparePlayer = currentPlayer
                 }
             }
-        
+
     }
-    
-    @IBAction func segmentChanged(_ sender: Any) {
-        
+
+    @objc private func segmentChanged() {
+
         if segment.selectedSegmentIndex == 0 {
             statDuration = StatDuration.CurrentSeason
         } else if segment.selectedSegmentIndex == 1 {
             statDuration = StatDuration.Career
         }
-        
+
         if let player = self.currentPlayer {
             self.createModel(player: player)
             self.responseBuilder = PlayerModelResponse(model: self.model)
-            //self.model.exportStats(statDuration: statDuration)
         }
-        
+
         displayResult()
-        
+
     }
-    
-    @IBAction func checkStatsPressed(_ sender: Any) {
-        
+
+    private func checkStatsPressed() {
+
         WebService.instance.playerGroup.notify(queue: .main) {
             self.performSegue(withIdentifier: "toPlayerStats", sender: PlayerStatsTuple(player: self.currentPlayer!,statDuration: self.statDuration))
         }
-        
+
     }
-    
-    @IBAction func comparePressed(_ sender: Any) {
-    
+
+    private func comparePressed() {
+
         self.performSegue(withIdentifier: "toSelectFromModel", sender: nil)
-        
+
     }
-    
-    @IBAction func homeButtonPressed(_ sender: Any) {
-        dismiss(animated: true, completion: nil)
-    }
-    
-    func createModel(player: Player) {
-        
+
+    private func createModel(player: Player) {
+
         if player.leagueName == LeagueName.WNBA
         {
             if player.modelPosition == Position.Guard {
@@ -186,24 +263,23 @@ class PlayerModelVC: UIViewController {
             }
         }
     }
-    
-    func displayResult() {
-        
-        if self.model.finalResult == Result.Yes {
-            self.answerLabel.text = "Yes"
-        } else if self.model.finalResult == Result.No {
-            self.answerLabel.text = "No"
-        } else {
-            self.answerLabel.text = "¯\\_(ツ)_/¯"
-        }
-        
-        self.firstModelLine.text = responseBuilder.firstLine()
-        self.secondModelLine.text = responseBuilder.secondLine()
-        self.thridModelLine.text = responseBuilder.thirdLine()
-        
-        
-    }
-    
 
-    
+    private func displayResult() {
+
+        if self.model.finalResult == Result.Yes {
+            verdictLabel.text = "Yes"
+            verdictLabel.textColor = Theme.verdictYes
+        } else if self.model.finalResult == Result.No {
+            verdictLabel.text = "No"
+            verdictLabel.textColor = Theme.verdictNo
+        } else {
+            verdictLabel.text = "¯\\_(ツ)_/¯"
+            verdictLabel.textColor = Theme.verdictNeutral
+        }
+
+        firstModelLine.text = "1. \(responseBuilder.firstLine())"
+        secondModelLine.text = "2. \(responseBuilder.secondLine())"
+        thridModelLine.text = "3. \(responseBuilder.thirdLine())"
+
+    }
 }
