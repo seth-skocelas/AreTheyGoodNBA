@@ -20,8 +20,7 @@ class SelectVC: UIViewController {
     var selectedPlayer = Player()
     var currentPlayerIndex = 0
     var comparePlayer: Player?
-    var compareMode = false
-    var comparePending: Player?;
+    var compareMode = false;
 
     // UI
     private let table = UITableView(frame: .zero, style: .insetGrouped)
@@ -37,6 +36,12 @@ class SelectVC: UIViewController {
         view.backgroundColor = Theme.appBackground
         navigationItem.title = selectedSeason
         navigationController?.setNavigationBarHidden(false, animated: false)
+
+        // Compare mode: the first player is already chosen (comparePlayer);
+        // the next roster pick is the opponent.
+        if comparePlayer != nil {
+            compareMode = true
+        }
 
         buildUI()
         createLeague()
@@ -98,7 +103,7 @@ class SelectVC: UIViewController {
     func updateSelectionBanner() {
 
         if compareMode {
-            let first = comparePlayer?.name ?? comparePending?.name ?? "pick the first player"
+            let first = comparePlayer?.name ?? "pick the second player"
             let second = selectedPlayer.name.isEmpty ? "pick the second player" : selectedPlayer.name
             bannerLabel.text = "Comparing \(first) vs \(second)"
         } else {
@@ -175,23 +180,6 @@ class SelectVC: UIViewController {
                                 self.analyzePlayerPressed()
                             }
                         }
-                        if CommandLine.arguments.contains("-snapshot-secondpick") {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                                self.comparePlayer = self.comparePending
-                                let r2 = RosterVC()
-                                r2.team = self.selectedTeam
-                                r2.onSelect = { p in
-                                    self.selectedPlayer = p
-                                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                                        let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("pick.txt")
-                                        try? self.selectedPlayer.name.write(to: url, atomically: true, encoding: .utf8)
-                                    }
-                                    self.analyzePlayerPressed()
-                                }
-                                self.navigationController?.pushViewController(r2, animated: false)
-                                r2.onSelect?(self.selectedTeam.teamRoster[3])
-                            }
-                        }
                         if CommandLine.arguments.contains("-snapshot-twopicks") {
                             DispatchQueue.main.async {
                                 self.compareMode = true
@@ -203,6 +191,7 @@ class SelectVC: UIViewController {
                                     self.analyzePlayerPressed()
                                 }
                                 self.navigationController?.pushViewController(r2, animated: false)
+                                r2.onSelect?(self.selectedTeam.teamRoster[1])
                             }
                         }
                         if CommandLine.arguments.contains("-snapshot-compare2") {
@@ -395,22 +384,8 @@ extension SelectVC: UITableViewDataSource, UITableViewDelegate {
         roster.team = team
         roster.onSelect = { [weak self] player in
             guard let self = self else { return }
-            // Compare mode: first pick anchors player one (or the pending player
-            // from the verdict screen), second pick runs the compare.
-            if self.compareMode {
-                if self.comparePlayer == nil {
-                    self.comparePlayer = self.comparePending ?? player
-                } else {
-                    self.selectedPlayer = player
-                    self.currentPlayerIndex = team.teamRoster.firstIndex { $0 === player } ?? 0
-                    self.updateSelectionBanner()
-                    self.analyzePlayerPressed()
-                    return
-                }
-            } else {
-                self.selectedPlayer = player
-                self.currentPlayerIndex = team.teamRoster.firstIndex { $0 === player } ?? 0
-            }
+            self.selectedPlayer = player
+            self.currentPlayerIndex = team.teamRoster.firstIndex { $0 === player } ?? 0
             self.updateSelectionBanner()
         }
         navigationController?.pushViewController(roster, animated: true)

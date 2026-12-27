@@ -63,8 +63,11 @@ class ComparePlayerModelVC: UIViewController {
             self.setPlayerInfo()
             self.setClassTypeImages()
 
-            if let playerOne = self.playerOne, let playerTwo = self.playerTwo {
+            if let playerOne = self.playerOne, let playerTwo = self.playerTwo,
+               playerOne.currentRegularSeasonTradStats != nil, playerTwo.currentRegularSeasonTradStats != nil {
                 self.createModel(playerOne: playerOne, playerTwo: playerTwo)
+
+                guard self.oneModel != nil, self.twoModel != nil else { return }
 
                 self.responseBuilder = CompareModelResponse(oneModel: self.oneModel, twoModel: self.twoModel)
                 self.displayResult()
@@ -266,6 +269,7 @@ class ComparePlayerModelVC: UIViewController {
 
         if let playerOne = self.playerOne, let playerTwo = self.playerTwo {
             self.createModel(playerOne: playerOne, playerTwo: playerTwo)
+            guard self.oneModel != nil, self.twoModel != nil else { return }
             self.responseBuilder = CompareModelResponse(oneModel: self.oneModel, twoModel: self.twoModel)
         }
 
@@ -315,17 +319,19 @@ class ComparePlayerModelVC: UIViewController {
 
     private func displayResult() {
 
+        guard oneModel != nil, twoModel != nil, responseBuilder != nil else { return }
+
         setPlayerName()
 
-        firstModelLine.text = "1. \(responseBuilder.firstLine())"
-        secondModelLine.text = "2. \(responseBuilder.secondLine())"
-        thirdModelLine.text = "3. \(responseBuilder.thirdLine())"
+        firstModelLine.text = "1. \(responseBuilder!.firstLine())"
+        secondModelLine.text = "2. \(responseBuilder!.secondLine())"
+        thirdModelLine.text = "3. \(responseBuilder!.thirdLine())"
 
     }
 
     private func setPlayerName() {
 
-        if let one = playerOne, let two = playerTwo {
+        if let one = playerOne, let two = playerTwo, let oneModel = oneModel, let twoModel = twoModel {
 
             var oneName = ""
             var twoName = ""
@@ -338,9 +344,9 @@ class ComparePlayerModelVC: UIViewController {
                 twoName = two.name
             }
 
-            if (self.oneModel.statsScore - self.twoModel.statsScore) >= 0.05 {
+            if (oneModel.statsScore - twoModel.statsScore) >= 0.05 {
                 self.verdictLabel.text = "\(oneName) > \(twoName)"
-            } else if (self.oneModel.statsScore - self.twoModel.statsScore) <= -0.05 {
+            } else if (oneModel.statsScore - twoModel.statsScore) <= -0.05 {
                 self.verdictLabel.text = "\(twoName) > \(oneName)"
             } else {
                 self.verdictLabel.text = "\(oneName) = \(twoName)"

@@ -2906,7 +2906,7 @@
                                                 </state>
                                                 <connections>
                                                     <action selector="startOverPressed:" destination="Bav-Jt-xaR" eventType="touchUpInside" id="DHB-IZ-PSv"/>
-                                                    <segue destination="opK-fh-lJ7" kind="show" identifier="toStartFromCompareStats" id="3Y5-b4-iA7"/>
+                                                    <segue destination="opK-fh-lJ7" kind="showDetail" identifier="toStartFromCompareStats" id="3Y5-b4-iA7"/>
                                                 </connections>
                                             </button>
                                         </subviews>

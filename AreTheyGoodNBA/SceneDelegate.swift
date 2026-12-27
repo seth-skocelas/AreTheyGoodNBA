@@ -36,7 +36,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                     WebService.instance.SELECTED_SEASON = "Season=\(seasonWNBASelectArray[0])&"
                     main.selectedSeason = seasonWNBASelectArray[0]
                 }
-                top.performSegue(withIdentifier: "toSelect", sender: nil)
+                if let main = top as? MainVC {
+                    main.performSegue(withIdentifier: "toSelect", sender: nil)
+                }
             }
         }
         #endif

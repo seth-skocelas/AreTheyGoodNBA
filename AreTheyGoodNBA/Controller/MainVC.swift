@@ -16,7 +16,6 @@ class MainVC: UIViewController {
 
     var selectedSeason = SEASON_YEAR_CURRENT
     var comparePlayer: Player?
-    var compareMode = false
     var currentLeague = WebService.instance.currentLeague
 
     // UI
@@ -37,10 +36,24 @@ class MainVC: UIViewController {
 
         buildUI()
 
-        if compareMode {
+        if CommandLine.arguments.contains("-snapshot-compareselect") {
+            DispatchQueue.main.async { self.selectPressed() }
+        }
+
+        if let player = comparePlayer {
 
             appInfoButton.setTitle("Back", for: .normal)
-            titleLabel.text = "Compare two players:"
+            titleLabel.text = "Compare \(player.name) to:"
+
+            if player.leagueName == LeagueName.WNBA {
+                leagueSegment.selectedSegmentIndex = 1
+                selectedSeason = seasonWNBASelectArray[0]
+                WebService.instance.SELECTED_SEASON = "Season=\(seasonWNBASelectArray[0])&"
+            } else {
+                leagueSegment.selectedSegmentIndex = 0
+                WebService.instance.SELECTED_SEASON = "Season=\(seasonSelectArray[0])&"
+            }
+
             leagueSegment.isEnabled = false
             leagueSegment.alpha = 0.5
 
@@ -153,7 +166,7 @@ class MainVC: UIViewController {
 
     private func appInfoPressed() {
 
-        if compareMode {
+        if comparePlayer != nil {
             navigationController?.popToRootViewController(animated: true)
         } else {
             performSegue(withIdentifier: "toAppInfo", sender: nil)
@@ -173,8 +186,8 @@ class MainVC: UIViewController {
 
                 destination.selectedSeason = selectedSeason
 
-                if compareMode {
-                    destination.compareMode = true
+                if let player = comparePlayer {
+                    destination.comparePlayer = player
                 }
             }
         }

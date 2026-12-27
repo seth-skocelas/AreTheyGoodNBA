@@ -207,7 +207,7 @@ class PlayerModelVC: UIViewController {
         if segue.identifier == "toSelectFromModel" {
             if let destination = segue.destination as? MainVC {
                     destination.modalPresentationStyle = .fullScreen
-                    destination.compareMode = true
+                    destination.comparePlayer = currentPlayer
                 }
             }
 
@@ -240,14 +240,8 @@ class PlayerModelVC: UIViewController {
 
     private func comparePressed() {
 
-        // Hand the first player to the select screen in compare mode and pop
-        // back to it; the next roster pick becomes the second player.
-        if let select = navigationController?.viewControllers.first(where: { $0 is SelectVC }) as? SelectVC {
-            select.comparePending = currentPlayer
-            select.compareMode = true
-            select.updateSelectionBanner()
-        }
-        navigationController?.popViewController(animated: true)
+        self.performSegue(withIdentifier: "toSelectFromModel", sender: nil)
+
     }
 
     private func createModel(player: Player) {
