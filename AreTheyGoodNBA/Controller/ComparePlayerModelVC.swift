@@ -52,6 +52,12 @@ class ComparePlayerModelVC: UIViewController {
 
         buildUI()
 
+        #if DEBUG
+        if CommandLine.arguments.contains("-snapshot-stats-compare") {
+            DispatchQueue.main.async { self.checkStatsPressed() }
+        }
+        #endif
+
         WebService.instance.playerGroup.notify(queue: .main) {
 
             self.setPlayerInfo()

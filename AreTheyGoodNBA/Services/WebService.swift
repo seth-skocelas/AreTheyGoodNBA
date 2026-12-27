@@ -58,24 +58,27 @@ class WebService {
             
             let result = response.result
             
-            if let baseDict = result.value as? Dictionary<String, AnyObject> {
+            if let baseDict = result.value as? Dictionary<String, AnyObject>,
+               let resultSets = baseDict["resultSets"] as? [Dictionary<String, AnyObject>],
+               let commonPlayerInfo = resultSets.first {
 
-                let resultSets = baseDict["resultSets"] as! [Dictionary<String, AnyObject>]
-                let commonPlayerInfo = resultSets[0]
-                
-                let headers = commonPlayerInfo["headers"] as! [AnyObject]
+                let headers = (commonPlayerInfo["headers"] as? [AnyObject]) ?? []
                 //print(headers[0])
-                
-                let rowSet = commonPlayerInfo["rowSet"] as! [AnyObject]
-                let rowSetValues = rowSet[0] as! [AnyObject]
-                //print(rowSetValues[0])
-                
-                for i in 0 ..< headers.count {
-                    commonPlayerInfoDict.updateValue(rowSetValues[i], forKey: headers[i] as! String)
+
+                let rowSet = (commonPlayerInfo["rowSet"] as? [AnyObject]) ?? []
+
+                if let rowSetValues = rowSet.first as? [AnyObject] {
+                    //print(rowSetValues[0])
+
+                    for i in 0 ..< min(headers.count, rowSetValues.count) {
+                        if let key = headers[i] as? String {
+                            commonPlayerInfoDict.updateValue(rowSetValues[i], forKey: key)
+                        }
+                    }
                 }
-                
+
                 //print(commonPlayerInfoDict)
-                
+
             }
             
             completed(commonPlayerInfoDict)
@@ -97,20 +100,20 @@ class WebService {
             
             if let baseDict = result.value as? Dictionary<String, AnyObject> {
                 
-                let resultSets = baseDict["resultSets"] as! [Dictionary<String, AnyObject>]
-                let commonTeamRoster = resultSets[0]
+                let resultSets = baseDict["resultSets"] as? [Dictionary<String, AnyObject>] ?? []
+                let commonTeamRoster = resultSets.first ?? [:]
                 
-                let headers = commonTeamRoster["headers"] as! [AnyObject]
+                let headers = commonTeamRoster["headers"] as? [AnyObject] ?? []
                 
-                let rowSet = commonTeamRoster["rowSet"] as! [AnyObject]
+                let rowSet = commonTeamRoster["rowSet"] as? [AnyObject] ?? []
                 
                 for i in 0 ..< rowSet.count {
                     
-                    let rowSetValues = rowSet[i] as! [AnyObject]
+                    let rowSetValues = rowSet[i] as? [AnyObject] ?? []
                     var teamPlayerDict = Dictionary<String, AnyObject>()
                     
-                    for j in 0 ..< headers.count {
-                        teamPlayerDict.updateValue(rowSetValues[j], forKey: headers[j] as! String)
+                    for j in 0 ..< min(headers.count, rowSetValues.count) {
+                        teamPlayerDict.updateValue(rowSetValues[j], forKey: (headers[j] as? String) ?? "")
                     }
                     
                     commonTeamRosterArray.append(teamPlayerDict)
@@ -140,20 +143,20 @@ class WebService {
             
             if let baseDict = result.value as? Dictionary<String, AnyObject> {
                 
-                let resultSets = baseDict["resultSets"] as! [Dictionary<String, AnyObject>]
-                let franchiseHistory = resultSets[0]
+                let resultSets = baseDict["resultSets"] as? [Dictionary<String, AnyObject>] ?? []
+                let franchiseHistory = resultSets.first ?? [:]
                 
-                let headers = franchiseHistory["headers"] as! [AnyObject]
+                let headers = franchiseHistory["headers"] as? [AnyObject] ?? []
                 
-                let rowSet = franchiseHistory["rowSet"] as! [AnyObject]
+                let rowSet = franchiseHistory["rowSet"] as? [AnyObject] ?? []
                 
                 for i in 0 ..< rowSet.count {
                     
-                    let rowSetValues = rowSet[i] as! [AnyObject]
+                    let rowSetValues = rowSet[i] as? [AnyObject] ?? []
                     var franchiseDict = Dictionary<String, AnyObject>()
                     
-                    for j in 0 ..< headers.count {
-                        franchiseDict.updateValue(rowSetValues[j], forKey: headers[j] as! String)
+                    for j in 0 ..< min(headers.count, rowSetValues.count) {
+                        franchiseDict.updateValue(rowSetValues[j], forKey: (headers[j] as? String) ?? "")
                     }
                     
                     franchiseHistoryArray.append(franchiseDict as AnyObject)
@@ -183,20 +186,20 @@ class WebService {
             
             if let baseDict = result.value as? Dictionary<String, AnyObject> {
                 
-                let resultSets = baseDict["resultSets"] as! [Dictionary<String, AnyObject>]
-                let standings = resultSets[0]
+                let resultSets = baseDict["resultSets"] as? [Dictionary<String, AnyObject>] ?? []
+                let standings = resultSets.first ?? [:]
                 
-                let headers = standings["headers"] as! [AnyObject]
+                let headers = standings["headers"] as? [AnyObject] ?? []
                 
-                let rowSet = standings["rowSet"] as! [AnyObject]
+                let rowSet = standings["rowSet"] as? [AnyObject] ?? []
                 
                 for i in 0 ..< rowSet.count {
                     
-                    let rowSetValues = rowSet[i] as! [AnyObject]
+                    let rowSetValues = rowSet[i] as? [AnyObject] ?? []
                     var standingsDict = Dictionary<String, AnyObject>()
                     
-                    for j in 0 ..< headers.count {
-                        standingsDict.updateValue(rowSetValues[j], forKey: headers[j] as! String)
+                    for j in 0 ..< min(headers.count, rowSetValues.count) {
+                        standingsDict.updateValue(rowSetValues[j], forKey: (headers[j] as? String) ?? "")
                     }
                     
                     standingsArray.append(standingsDict as AnyObject)
@@ -228,38 +231,38 @@ class WebService {
             
             if let baseDict = result.value as? Dictionary<String, AnyObject> {
                 
-                let resultSets = baseDict["resultSets"] as! [Dictionary<String, AnyObject>]
-                let careerTotalsRegularSeason = resultSets[1]
+                let resultSets = baseDict["resultSets"] as? [Dictionary<String, AnyObject>] ?? []
+                let careerTotalsRegularSeason = (resultSets.count > 1 ? resultSets[1] : [:])
                 
-                var headers = careerTotalsRegularSeason["headers"] as! [AnyObject]
+                var headers = careerTotalsRegularSeason["headers"] as? [AnyObject] ?? []
                 
-                var rowSet = careerTotalsRegularSeason["rowSet"] as! [AnyObject]
+                var rowSet = careerTotalsRegularSeason["rowSet"] as? [AnyObject] ?? []
                 
                 if rowSet.isEmpty == false {
                     
-                    var rowSetValues = rowSet[0] as! [AnyObject]
+                    var rowSetValues = rowSet[0] as? [AnyObject] ?? []
                     
                     
-                    for i in 0 ..< headers.count {
-                        playerCareerRegularStats.updateValue(rowSetValues[i], forKey: headers[i] as! String)
+                    for i in 0 ..< min(headers.count, rowSetValues.count) {
+                        playerCareerRegularStats.updateValue(rowSetValues[i], forKey: (headers[i] as? String) ?? "")
                     }
                     
                     //print(overallPlayerStatsDict)
                 }
                 
-                let careerTotalsPostSeason = resultSets[3]
+                let careerTotalsPostSeason = (resultSets.count > 3 ? resultSets[3] : [:])
                 
-                headers = careerTotalsPostSeason["headers"] as! [AnyObject]
+                headers = careerTotalsPostSeason["headers"] as? [AnyObject] ?? []
                 
-                rowSet = careerTotalsPostSeason["rowSet"] as! [AnyObject]
+                rowSet = careerTotalsPostSeason["rowSet"] as? [AnyObject] ?? []
                 
                 if rowSet.isEmpty == false {
                     
-                    var rowSetValues = rowSet[0] as! [AnyObject]
+                    var rowSetValues = rowSet[0] as? [AnyObject] ?? []
                     
                     
-                    for i in 0 ..< headers.count {
-                        playerCareerPlayoffStats.updateValue(rowSetValues[i], forKey: headers[i] as! String)
+                    for i in 0 ..< min(headers.count, rowSetValues.count) {
+                        playerCareerPlayoffStats.updateValue(rowSetValues[i], forKey: (headers[i] as? String) ?? "")
                     }
                     
                     //print(overallPlayerStatsDict)
@@ -314,21 +317,21 @@ class WebService {
             
             if let baseDict = result.value as? Dictionary<String, AnyObject> {
                 
-                let resultSets = baseDict["resultSets"] as! [Dictionary<String, AnyObject>]
-                let overallTeamDashboard = resultSets[0]
+                let resultSets = baseDict["resultSets"] as? [Dictionary<String, AnyObject>] ?? []
+                let overallTeamDashboard = resultSets.first ?? [:]
                 
-                let headers = overallTeamDashboard["headers"] as! [AnyObject]
+                let headers = overallTeamDashboard["headers"] as? [AnyObject] ?? []
                 //print(headers[0])
                 
-                let rowSet = overallTeamDashboard["rowSet"] as! [AnyObject]
+                let rowSet = overallTeamDashboard["rowSet"] as? [AnyObject] ?? []
                 
                 if rowSet.isEmpty == false {
                 
-                    let rowSetValues = rowSet[0] as! [AnyObject]
+                    let rowSetValues = rowSet[0] as? [AnyObject] ?? []
                     //print(rowSetValues[0])
                 
-                    for i in 0 ..< headers.count {
-                        overallTeamDashboardDict.updateValue(rowSetValues[i], forKey: headers[i] as! String)
+                    for i in 0 ..< min(headers.count, rowSetValues.count) {
+                        overallTeamDashboardDict.updateValue(rowSetValues[i], forKey: (headers[i] as? String) ?? "")
                     }
                 
                     //print(overallTeamDashboardDict)
@@ -383,43 +386,46 @@ class WebService {
             
             let result = response.result
             
-            if let baseDict = result.value as? Dictionary<String, AnyObject> {
+            if let baseDict = result.value as? Dictionary<String, AnyObject>,
+               let resultSets = baseDict["resultSets"] as? [Dictionary<String, AnyObject>] {
                 
-                let resultSets = baseDict["resultSets"] as! [Dictionary<String, AnyObject>]
+                let overallStats = resultSets.first ?? [:]
+                var headers = (overallStats["headers"] as? [AnyObject]) ?? []
                 
-                let overallStats = resultSets[0]
-                var headers = overallStats["headers"] as! [AnyObject]
-                
-                var rowSet = overallStats["rowSet"] as! [AnyObject]
+                var rowSet = (overallStats["rowSet"] as? [AnyObject]) ?? []
                 
                 if rowSet.isEmpty == false {
                 
-                    var rowSetValues = rowSet[0] as! [AnyObject]
+                    if let rowSetValues = rowSet[0] as? [AnyObject] {
                 
-                
-                    for i in 0 ..< headers.count {
-                        overallPlayerStatsDict.updateValue(rowSetValues[i], forKey: headers[i] as! String)
+                        for i in 0 ..< min(headers.count, rowSetValues.count) {
+                            if let key = headers[i] as? String {
+                                overallPlayerStatsDict.updateValue(rowSetValues[i], forKey: key)
+                            }
+                        }
                     }
                 
                     //print(overallPlayerStatsDict)
-                    
+                
                 }
                 
-                let playerYearStats = resultSets[1]
-                headers = playerYearStats["headers"] as! [AnyObject]
+                let playerYearStats = resultSets.count > 1 ? (resultSets.count > 1 ? resultSets[1] : [:]) : [:]
+                headers = (playerYearStats["headers"] as? [AnyObject]) ?? []
                 
-                rowSet = playerYearStats["rowSet"] as! [AnyObject]
+                rowSet = (playerYearStats["rowSet"] as? [AnyObject]) ?? []
                 
                 if rowSet.isEmpty == false {
                 
                     for i in 0 ..< rowSet.count {
                         
-                        let rowSetValues = rowSet[i] as! [AnyObject]
+                        guard let rowSetValues = rowSet[i] as? [AnyObject] else { continue }
                         var playerYearDict = Dictionary<String, AnyObject>()
                         
-                        for j in 0 ..< headers.count {
-                            playerYearDict.updateValue(rowSetValues[j], forKey: headers[j] as! String)
+                        for j in 0 ..< min(headers.count, rowSetValues.count) {
+                            if let key = headers[j] as? String {
+                                playerYearDict.updateValue(rowSetValues[j], forKey: key)
                             }
+                        }
                         
                         playerYearStatsArray.append(playerYearDict as AnyObject)
                         

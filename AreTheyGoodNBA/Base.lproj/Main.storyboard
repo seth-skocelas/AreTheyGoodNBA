@@ -857,42 +857,6 @@
                     </view>
                     <navigationItem key="navigationItem" id="0Gp-PW-F4s"/>
                     <connections>
-                        <outlet property="assists" destination="iDd-et-SLx" id="JjG-7I-VOx"/>
-                        <outlet property="conferenceTitles" destination="dyp-3G-koP" id="pKi-31-q2I"/>
-                        <outlet property="defRating" destination="uaU-GR-vdL" id="cks-st-BNY"/>
-                        <outlet property="divisionTitles" destination="bw8-Rj-jOt" id="5M5-uW-OBy"/>
-                        <outlet property="effectiveFG" destination="F5i-w7-EVm" id="KpU-Co-EfG"/>
-                        <outlet property="errorLabel" destination="je9-2a-8cb" id="f7G-8D-ARd"/>
-                        <outlet property="fieldGoalAttempts" destination="BFN-d6-Jak" id="Jq5-4G-B2m"/>
-                        <outlet property="fieldGoalPercent" destination="BXM-Iy-bsU" id="0DA-Pf-7Iu"/>
-                        <outlet property="fieldGoalsMade" destination="h4D-yx-KEZ" id="eJs-3I-c4E"/>
-                        <outlet property="firstInfoLabel" destination="ieu-Wh-aal" id="pzM-c4-Fbd"/>
-                        <outlet property="firstInfoValue" destination="XuV-qD-xh6" id="kmf-Ul-0LG"/>
-                        <outlet property="franchiseStackView" destination="xv3-dM-gKZ" id="Nmr-K0-r6c"/>
-                        <outlet property="leagueTitles" destination="gmf-aM-YR2" id="FiF-f8-grN"/>
-                        <outlet property="losses" destination="Tv1-Hp-f3g" id="muh-nl-dfb"/>
-                        <outlet property="measureTypeSegment" destination="pp1-SW-ao9" id="hFN-hy-Vqy"/>
-                        <outlet property="netRating" destination="GYk-Zd-RaE" id="jsS-EW-bMc"/>
-                        <outlet property="offRating" destination="qdP-uX-nSm" id="85H-2e-Px4"/>
-                        <outlet property="pace" destination="H9H-AA-egW" id="6N6-4F-cc9"/>
-                        <outlet property="pie" destination="Az4-ia-tDE" id="Tgs-kN-d1t"/>
-                        <outlet property="playoffApperances" destination="fpV-se-kHA" id="SjC-eh-G5X"/>
-                        <outlet property="plusMinus" destination="pJ2-Fo-WLo" id="skQ-fF-Qk8"/>
-                        <outlet property="plusMinusLabel" destination="3h8-7o-eEg" id="2am-ub-J2L"/>
-                        <outlet property="points" destination="ppu-9u-ahz" id="gvk-b8-d2E"/>
-                        <outlet property="rebounds" destination="o7Q-vh-QZ5" id="3ja-1w-HWA"/>
-                        <outlet property="regularSeasonStackView" destination="IEl-YE-JXw" id="03o-pZ-nMK"/>
-                        <outlet property="secondInfoLabel" destination="x0N-go-ugJ" id="k1E-Hb-CWx"/>
-                        <outlet property="secondInfoValue" destination="oCf-l1-dvI" id="V0C-gw-AOl"/>
-                        <outlet property="teamLogo" destination="x5o-KY-sHa" id="9AP-A5-81X"/>
-                        <outlet property="teamName" destination="rs0-nh-ZzL" id="vRl-ub-5FN"/>
-                        <outlet property="threePointAttempts" destination="8JW-rz-hk9" id="xM6-ej-LYy"/>
-                        <outlet property="threePointPercent" destination="uhS-tu-gcq" id="v3O-EY-Mlk"/>
-                        <outlet property="threePointsMade" destination="hC7-Sy-qJc" id="06f-4d-MAW"/>
-                        <outlet property="trueShooting" destination="KEY-ni-xza" id="HCX-24-gTn"/>
-                        <outlet property="turnovers" destination="dCe-K6-SGT" id="gUZ-hU-qRR"/>
-                        <outlet property="winPercentage" destination="OmF-cc-f12" id="uan-Au-IWL"/>
-                        <outlet property="wins" destination="Z3Y-oa-Off" id="LfX-wz-MrT"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="KFe-NH-9Wi" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -913,6 +877,7 @@
                     <navigationItem key="navigationItem" id="2Tp-yx-RZf"/>
                     <connections>
                         <segue destination="EMy-Up-gy0" kind="show" identifier="toPlayerStats" animates="NO" id="IzC-67-kHM"/>
+                        <segue destination="opK-fh-lJ7" kind="show" identifier="toSelectFromModel" id="cmp-ent-001"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="qlM-0j-01X" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -1628,39 +1593,6 @@
                     </view>
                     <navigationItem key="navigationItem" id="lv6-rI-xSp"/>
                     <connections>
-                        <outlet property="assists" destination="xWt-1V-A15" id="IDp-Gg-MM2"/>
-                        <outlet property="defRating" destination="lej-Hh-gvP" id="IVX-c3-VpK"/>
-                        <outlet property="effectiveFG" destination="p9q-Ye-avv" id="Hlq-NH-Fjk"/>
-                        <outlet property="errorLabel" destination="1iq-rv-k0f" id="gfQ-rh-JOn"/>
-                        <outlet property="fieldGoalAttempts" destination="Mlf-ZG-dkT" id="yea-CV-x6t"/>
-                        <outlet property="fieldGoalPercent" destination="JZO-8p-mTP" id="kpS-lC-kxL"/>
-                        <outlet property="fieldGoalsMade" destination="1Nj-cq-d7W" id="EZF-Od-ZVo"/>
-                        <outlet property="freeThrowPercent" destination="vs9-RK-xrP" id="EJf-iT-Dnw"/>
-                        <outlet property="gamesPlayed" destination="6dH-5z-MmQ" id="7sE-fe-k16"/>
-                        <outlet property="jerseyNumber" destination="E6V-nL-upp" id="egA-cW-v5r"/>
-                        <outlet property="measureTypeSegment" destination="2e3-fB-e6X" id="poR-QQ-AQa"/>
-                        <outlet property="minutesPlayed" destination="kyc-bX-UsV" id="jQ8-vf-FGr"/>
-                        <outlet property="netRating" destination="ep0-Ok-HdE" id="Jec-fb-aKF"/>
-                        <outlet property="offRating" destination="o6Q-qa-5jT" id="OaQ-mh-rGe"/>
-                        <outlet property="pace" destination="c4o-Cj-Eg3" id="2X1-5E-LSs"/>
-                        <outlet property="pie" destination="Nwk-2Q-pmO" id="X3g-GR-Wi7"/>
-                        <outlet property="playerImage" destination="nvO-SE-eHm" id="ecW-yO-3NS"/>
-                        <outlet property="playerName" destination="Eif-SK-T0w" id="fLn-UE-UK9"/>
-                        <outlet property="plusMinus" destination="Gbm-e8-5Ik" id="jBL-X6-aHq"/>
-                        <outlet property="plusMinusLabel" destination="ZGr-EA-3dc" id="m95-DJ-OhH"/>
-                        <outlet property="points" destination="XEI-7m-Sod" id="sbl-zM-9Va"/>
-                        <outlet property="position" destination="uox-yx-yw6" id="xpc-sM-NJI"/>
-                        <outlet property="rebounds" destination="Xcy-Th-Y2P" id="aYu-O5-fIP"/>
-                        <outlet property="startYear" destination="AvP-QN-5MZ" id="aaP-nn-4vG"/>
-                        <outlet property="statsStackView" destination="dIn-G5-T2n" id="0Rg-cn-IxI"/>
-                        <outlet property="threePointAttempts" destination="td2-yb-uir" id="Cxj-Tq-I02"/>
-                        <outlet property="threePointPercent" destination="QN4-mE-MZ0" id="nFp-Md-1ID"/>
-                        <outlet property="threePointsMade" destination="V3k-AT-2rb" id="T90-UP-dNi"/>
-                        <outlet property="titleLabel" destination="fwD-Us-WNF" id="RZF-sP-Pss"/>
-                        <outlet property="trueShooting" destination="nrQ-Tv-HFy" id="VzB-XJ-ReB"/>
-                        <outlet property="turnovers" destination="KBz-zO-DGb" id="f1R-PI-XE2"/>
-                        <outlet property="usage" destination="flN-9H-dER" id="9D8-g4-ChF"/>
-                        <outlet property="yearsPlayed" destination="D0p-qa-gfV" id="N4H-eH-1bB"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Qq5-aX-6EG" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -3013,57 +2945,6 @@
                     </view>
                     <navigationItem key="navigationItem" id="Png-26-7NW"/>
                     <connections>
-                        <outlet property="mainLabel" destination="9b6-jx-UvF" id="rTJ-yr-peU"/>
-                        <outlet property="measureTypeSegment" destination="C9q-58-ECG" id="FB1-Qw-EbH"/>
-                        <outlet property="oneAssists" destination="dwf-2M-IRv" id="BJr-zD-nXO"/>
-                        <outlet property="oneDefRating" destination="Vbe-d6-wZV" id="tiw-Kf-OuP"/>
-                        <outlet property="oneErrorLabel" destination="p0q-7D-tjO" id="MZA-ok-t13"/>
-                        <outlet property="oneFieldGoalPercent" destination="rFd-F5-hTm" id="ype-VU-SKK"/>
-                        <outlet property="oneFieldGoalsMade" destination="WCD-J5-DKq" id="qR9-qZ-zl4"/>
-                        <outlet property="oneGamesPlayed" destination="ZIs-Dg-HpY" id="Wb7-Yi-yp5"/>
-                        <outlet property="oneMinutesPlayed" destination="oAl-fE-VPZ" id="Adi-mj-AuD"/>
-                        <outlet property="oneNetRating" destination="5XF-T7-fHB" id="i54-7F-nwK"/>
-                        <outlet property="oneOffRating" destination="f8q-Oh-jN4" id="xPJ-UU-gIg"/>
-                        <outlet property="onePlayerImage" destination="kQW-DM-hRw" id="zbO-z2-GEx"/>
-                        <outlet property="onePlayerName" destination="Q3H-Bh-ySe" id="ikZ-Df-BnF"/>
-                        <outlet property="onePlusMinus" destination="bwq-E4-be4" id="Cpe-xR-LD7"/>
-                        <outlet property="onePlusMinusLabel" destination="pZI-ZC-TOu" id="iE1-UN-dBS"/>
-                        <outlet property="onePoints" destination="zQg-PK-glM" id="tiH-tF-Jvb"/>
-                        <outlet property="onePosition" destination="Nf5-vV-mA8" id="qwM-q6-8cm"/>
-                        <outlet property="oneRebounds" destination="hUr-bV-SeV" id="GkV-VB-e6Z"/>
-                        <outlet property="oneSeason" destination="4Ee-VM-lxw" id="awa-wT-iuR"/>
-                        <outlet property="oneStackView" destination="RY9-CO-hda" id="YfS-GS-DbA"/>
-                        <outlet property="oneThreePointPercent" destination="MKV-ip-IFH" id="drl-Sb-nUf"/>
-                        <outlet property="oneThreePointsMade" destination="qfy-Cb-ZxX" id="42X-X9-lWH"/>
-                        <outlet property="oneTrueShooting" destination="U2K-Ct-Cgy" id="7hb-Ss-UUE"/>
-                        <outlet property="oneTurnovers" destination="3ed-vR-lxu" id="s3v-LK-uYK"/>
-                        <outlet property="oneUsage" destination="Mt9-hY-FwW" id="QdM-V1-CNm"/>
-                        <outlet property="oneYearsPlayed" destination="Ahn-Fu-Yx3" id="LxS-Zk-V1l"/>
-                        <outlet property="titleLabel" destination="EGn-Se-sfV" id="z8P-BG-Ws6"/>
-                        <outlet property="twoAssists" destination="b3L-cN-DPy" id="38j-eg-8V8"/>
-                        <outlet property="twoDefRating" destination="zYX-KC-jja" id="6tk-L2-dam"/>
-                        <outlet property="twoErrorLabel" destination="3Ly-qb-X74" id="BK8-9t-795"/>
-                        <outlet property="twoFieldGoalPercent" destination="7cg-v2-qaJ" id="6Bi-YQ-HLC"/>
-                        <outlet property="twoFieldGoalsMade" destination="1Mx-aR-ycj" id="K8T-ET-ide"/>
-                        <outlet property="twoGamesPlayed" destination="nGh-N4-BsY" id="3Ke-Yb-k5F"/>
-                        <outlet property="twoMinutesPlayed" destination="c5d-7j-ag9" id="uQX-tb-j8F"/>
-                        <outlet property="twoNetRating" destination="hWb-cJ-cfJ" id="E8S-km-9d3"/>
-                        <outlet property="twoOffRating" destination="Apl-1n-2ve" id="IoA-Uj-z2q"/>
-                        <outlet property="twoPlayerImage" destination="AaC-XL-kmD" id="Yie-nB-oO6"/>
-                        <outlet property="twoPlayerName" destination="wbM-rA-vxh" id="pQ6-mT-WPl"/>
-                        <outlet property="twoPlusMinus" destination="PeB-Yr-rOO" id="sdK-5B-YwL"/>
-                        <outlet property="twoPlusMinusLabel" destination="lSG-KP-kAf" id="hsy-wH-ZHj"/>
-                        <outlet property="twoPoints" destination="53x-JO-Qrj" id="gyX-4U-ork"/>
-                        <outlet property="twoPosition" destination="Eu4-Mq-Tny" id="Qfy-FY-9Xi"/>
-                        <outlet property="twoRebounds" destination="YJR-gw-xag" id="IKy-8l-bua"/>
-                        <outlet property="twoSeason" destination="kBD-n3-phl" id="3jk-07-k99"/>
-                        <outlet property="twoStackView" destination="aFX-XP-NAJ" id="bfh-jc-BOi"/>
-                        <outlet property="twoThreePointPercent" destination="RGN-JX-2Wg" id="STX-Pk-uhc"/>
-                        <outlet property="twoThreePointsMade" destination="Ffh-9g-0Jq" id="2Vz-kb-TqF"/>
-                        <outlet property="twoTrueShooting" destination="2mR-sr-7Ii" id="Wfv-Ra-gXg"/>
-                        <outlet property="twoTurnovers" destination="rad-TA-q6N" id="A0m-Tg-3Hc"/>
-                        <outlet property="twoUsage" destination="kvu-1I-EVf" id="JH7-0s-sbn"/>
-                        <outlet property="twoYearsPlayed" destination="tbV-ah-MzV" id="Hqz-It-bF0"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Dbo-LM-BPg" userLabel="First Responder" sceneMemberID="firstResponder"/>

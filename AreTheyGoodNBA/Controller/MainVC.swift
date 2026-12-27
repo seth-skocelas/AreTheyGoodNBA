@@ -16,6 +16,7 @@ class MainVC: UIViewController {
 
     var selectedSeason = SEASON_YEAR_CURRENT
     var comparePlayer: Player?
+    var compareMode = false
     var currentLeague = WebService.instance.currentLeague
 
     // UI
@@ -36,24 +37,10 @@ class MainVC: UIViewController {
 
         buildUI()
 
-        if let player = comparePlayer {
+        if compareMode {
 
-            selectButton.setTitle("Back", for: .normal)
-            titleLabel.text = "Compare \(player.name) to:"
-
-            if player.leagueName == LeagueName.WNBA
-            {
-                leagueSegment.selectedSegmentIndex = 1
-                selectedSeason = seasonWNBASelectArray[0]
-                WebService.instance.SELECTED_SEASON = "Season=\(seasonWNBASelectArray[0])&"
-            }
-            else
-            {
-                leagueSegment.selectedSegmentIndex = 0
-                selectedSeason = seasonSelectArray[0]
-                WebService.instance.SELECTED_SEASON = "Season=\(seasonSelectArray[0])&"
-            }
-
+            appInfoButton.setTitle("Back", for: .normal)
+            titleLabel.text = "Compare two players:"
             leagueSegment.isEnabled = false
             leagueSegment.alpha = 0.5
 
@@ -95,7 +82,9 @@ class MainVC: UIViewController {
         selectButton.backgroundColor = Theme.accent
         selectButton.layer.cornerRadius = 12
         selectButton.translatesAutoresizingMaskIntoConstraints = false
-        selectButton.addAction(UIAction { [weak self] _ in self?.selectPressed() }, for: .touchUpInside)
+        selectButton.addAction(UIAction { [weak self] _ in
+            self?.selectPressed()
+        }, for: .touchUpInside)
 
         let buttonRow = UIStackView(arrangedSubviews: [appInfoButton, selectButton])
         buttonRow.distribution = .fillEqually
@@ -164,8 +153,8 @@ class MainVC: UIViewController {
 
     private func appInfoPressed() {
 
-        if comparePlayer != nil {
-            navigationController?.popViewController(animated: true)
+        if compareMode {
+            navigationController?.popToRootViewController(animated: true)
         } else {
             performSegue(withIdentifier: "toAppInfo", sender: nil)
         }
@@ -184,8 +173,8 @@ class MainVC: UIViewController {
 
                 destination.selectedSeason = selectedSeason
 
-                if let player = comparePlayer {
-                    destination.comparePlayer = player
+                if compareMode {
+                    destination.compareMode = true
                 }
             }
         }

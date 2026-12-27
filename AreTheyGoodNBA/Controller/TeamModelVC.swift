@@ -38,6 +38,12 @@ class TeamModelVC: UIViewController {
 
         buildUI()
 
+        #if DEBUG
+        if CommandLine.arguments.contains("-snapshot-stats-team") {
+            DispatchQueue.main.async { self.checkStatsPressed() }
+        }
+        #endif
+
         WebService.instance.teamGroup.notify(queue: .main) {
 
             self.setTeamInfo()

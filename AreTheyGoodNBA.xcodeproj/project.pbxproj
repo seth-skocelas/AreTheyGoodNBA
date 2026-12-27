@@ -22,6 +22,8 @@
 		974437242054A9B1008BE29A /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974437232054A9B1008BE29A /* Constants.swift */; };
 		974437A22F100000008BE29A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974437A12F100000008BE29A /* Theme.swift */; };
 		974437A42F100000008BE29A /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974437A32F100000008BE29A /* CardView.swift */; };
+		974437A82F100000008BE29A /* StatsUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974437A72F100000008BE29A /* StatsUI.swift */; };
+		974437AA2F100000008BE29A /* RosterVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974437A92F100000008BE29A /* RosterVC.swift */; };
 		974437A62F100000008BE29A /* ErrorStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974437A52F100000008BE29A /* ErrorStateView.swift */; };
 		974437272054E930008BE29A /* WebService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974437262054E930008BE29A /* WebService.swift */; };
 		974C9B6A218183B200535CAB /* AppInfoVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974C9B69218183B200535CAB /* AppInfoVC.swift */; };
@@ -74,6 +76,8 @@
 		974437232054A9B1008BE29A /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		974437A12F100000008BE29A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		974437A32F100000008BE29A /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		974437A72F100000008BE29A /* StatsUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsUI.swift; sourceTree = "<group>"; };
+		974437A92F100000008BE29A /* RosterVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controller/RosterVC.swift; sourceTree = "<group>"; };
 		974437A52F100000008BE29A /* ErrorStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorStateView.swift; sourceTree = "<group>"; };
 		974437262054E930008BE29A /* WebService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebService.swift; sourceTree = "<group>"; };
 		974C9B69218183B200535CAB /* AppInfoVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoVC.swift; sourceTree = "<group>"; };
@@ -171,6 +175,8 @@
 				974437232054A9B1008BE29A /* Constants.swift */,
 				974437A12F100000008BE29A /* Theme.swift */,
 				974437A32F100000008BE29A /* CardView.swift */,
+				974437A72F100000008BE29A /* StatsUI.swift */,
+				974437A92F100000008BE29A /* RosterVC.swift */,
 				974437A52F100000008BE29A /* ErrorStateView.swift */,
 				9786821330D5E57C000ADF3F /* SceneDelegate.swift */,
 			);
@@ -421,6 +427,8 @@
 				974437242054A9B1008BE29A /* Constants.swift in Sources */,
 				974437A22F100000008BE29A /* Theme.swift in Sources */,
 				974437A42F100000008BE29A /* CardView.swift in Sources */,
+				974437A82F100000008BE29A /* StatsUI.swift in Sources */,
+				974437AA2F100000008BE29A /* RosterVC.swift in Sources */,
 				974437A62F100000008BE29A /* ErrorStateView.swift in Sources */,
 				97753B552127645300BCC1D0 /* MainVC.swift in Sources */,
 			);
