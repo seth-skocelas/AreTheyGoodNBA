@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		97CC0009202612270000B109 /* ErrorStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CC0009202612270000A109 /* ErrorStateView.swift */; };
+		97CC0001202612270000B101 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CC0001202612270000A101 /* Theme.swift */; };
+		97CC0002202612270000B102 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CC0002202612270000A102 /* CardView.swift */; };
+		97CC0003202612270000B103 /* PillSegmentControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CC0003202612270000A103 /* PillSegmentControl.swift */; };
+		97CC0004202612270000B104 /* AvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CC0004202612270000A104 /* AvatarView.swift */; };
+		97CC0005202612270000B105 /* BackLinkButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CC0005202612270000A105 /* BackLinkButton.swift */; };
+		97CC0006202612270000B106 /* ActionButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CC0006202612270000A106 /* ActionButtons.swift */; };
+		97CC0007202612270000B107 /* StatRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CC0007202612270000A107 /* StatRow.swift */; };
+		97CC0008202612270000B108 /* CheckRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CC0008202612270000A108 /* CheckRow.swift */; };
 		971DB8E921BEDF4800DC2783 /* CompareModelResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 971DB8E821BEDF4800DC2783 /* CompareModelResponse.swift */; };
 		97261E0620716DAD00316F52 /* PlayerStatsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97261E0520716DAD00316F52 /* PlayerStatsVC.swift */; };
 		97261E0820716E9C00316F52 /* TeamStatsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97261E0720716E9C00316F52 /* TeamStatsVC.swift */; };
@@ -53,6 +62,15 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		97CC0009202612270000A109 /* ErrorStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorStateView.swift; sourceTree = "<group>"; };
+		97CC0001202612270000A101 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		97CC0002202612270000A102 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		97CC0003202612270000A103 /* PillSegmentControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillSegmentControl.swift; sourceTree = "<group>"; };
+		97CC0004202612270000A104 /* AvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarView.swift; sourceTree = "<group>"; };
+		97CC0005202612270000A105 /* BackLinkButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackLinkButton.swift; sourceTree = "<group>"; };
+		97CC0006202612270000A106 /* ActionButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionButtons.swift; sourceTree = "<group>"; };
+		97CC0007202612270000A107 /* StatRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatRow.swift; sourceTree = "<group>"; };
+		97CC0008202612270000A108 /* CheckRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckRow.swift; sourceTree = "<group>"; };
 		868531CF5E24C016E5C0A889 /* Pods-AreTheyGoodNBA.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AreTheyGoodNBA.release.xcconfig"; path = "Pods/Target Support Files/Pods-AreTheyGoodNBA/Pods-AreTheyGoodNBA.release.xcconfig"; sourceTree = "<group>"; };
 		971DB8E821BEDF4800DC2783 /* CompareModelResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareModelResponse.swift; sourceTree = "<group>"; };
 		97261E0520716DAD00316F52 /* PlayerStatsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerStatsVC.swift; sourceTree = "<group>"; };
@@ -201,6 +219,15 @@
 		974437202054A7BB008BE29A /* View */ = {
 			isa = PBXGroup;
 			children = (
+				97CC0009202612270000A109 /* ErrorStateView.swift */,
+				97CC0001202612270000A101 /* Theme.swift */,
+				97CC0002202612270000A102 /* CardView.swift */,
+				97CC0003202612270000A103 /* PillSegmentControl.swift */,
+				97CC0004202612270000A104 /* AvatarView.swift */,
+				97CC0005202612270000A105 /* BackLinkButton.swift */,
+				97CC0006202612270000A106 /* ActionButtons.swift */,
+				97CC0007202612270000A107 /* StatRow.swift */,
+				97CC0008202612270000A108 /* CheckRow.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -372,6 +399,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				97CC0009202612270000B109 /* ErrorStateView.swift in Sources */,
+				97CC0001202612270000B101 /* Theme.swift in Sources */,
+				97CC0002202612270000B102 /* CardView.swift in Sources */,
+				97CC0003202612270000B103 /* PillSegmentControl.swift in Sources */,
+				97CC0004202612270000B104 /* AvatarView.swift in Sources */,
+				97CC0005202612270000B105 /* BackLinkButton.swift in Sources */,
+				97CC0006202612270000B106 /* ActionButtons.swift in Sources */,
+				97CC0007202612270000B107 /* StatRow.swift in Sources */,
+				97CC0008202612270000B108 /* CheckRow.swift in Sources */,
 				97AAEC182199F4B80087512E /* ComparePlayerStatsVC.swift in Sources */,
 				97E5286320880907006B35B5 /* GuardModel.swift in Sources */,
 				97261E0820716E9C00316F52 /* TeamStatsVC.swift in Sources */,
@@ -484,7 +520,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -535,7 +571,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";

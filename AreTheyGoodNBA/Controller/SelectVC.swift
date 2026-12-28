@@ -49,6 +49,20 @@ class SelectVC: UIViewController {
         
         //2544 = Lebron
         //1628372 = DSJ
+
+        #if DEBUG
+        let args = CommandLine.arguments
+        func whenRosterReady(_ action: @escaping () -> Void, _ attempt: Int = 0) {
+            if self.selectedTeam.teamRoster.count > 0 {
+                action()
+            } else if attempt < 12 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { whenRosterReady(action, attempt + 1) }
+            }
+        }
+        if args.contains("-snapshot-verdict") { whenRosterReady { self.analyzePlayerPressed(self) } }
+        if args.contains("-snapshot-teamverdict") { whenRosterReady { self.analyzeTeamPressed(self) } }
+        if args.contains("-snapshot-compareverdict") { whenRosterReady { self.analyzePlayerPressed(self) } }
+        #endif
     
     }
     
@@ -86,11 +100,9 @@ class SelectVC: UIViewController {
                         
                     } else {
                         
-                        let alert = UIAlertController(title: "Unable to Load Players", message: "Unable to proceed. Please verify that you are connected to the internet.", preferredStyle: .alert)
-                        
-                        alert.addAction(UIAlertAction(title: "Ok", style: .default, handler: nil))
-                        
-                        self.present(alert, animated: true)
+                        ErrorStateView.install(in: self.view, title: "Unable to Load Players", message: "Unable to proceed. Please verify that you are connected to the internet.") {
+                            self.createLeague()
+                        }
                         
                     }
             
@@ -98,11 +110,9 @@ class SelectVC: UIViewController {
                 
             } else {
                 
-                let alert = UIAlertController(title: "Unable to Load Teams", message: "Unable to proceed. Please verify that you are connected to the internet.", preferredStyle: .alert)
-                
-                alert.addAction(UIAlertAction(title: "Ok", style: .default, handler: nil))
-                
-                self.present(alert, animated: true)
+                ErrorStateView.install(in: self.view, title: "Unable to Load Teams", message: "Unable to proceed. Please verify that you are connected to the internet.") {
+                    self.createLeague()
+                }
                 
             }
         }

@@ -65,3 +65,6 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots
 fastlane/test_output
+# Overhaul baseline screenshots
+baseline/
+.DS_Store

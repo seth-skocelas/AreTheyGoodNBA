@@ -56,6 +56,15 @@ class PlayerModelVC: UIViewController {
             
         }
 
+        #if DEBUG
+        if CommandLine.arguments.contains("-snapshot-stats") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.checkStatsPressed(self) }
+        }
+        if CommandLine.arguments.contains("-snapshot-compare") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.comparePressed(self) }
+        }
+        #endif
+
     }
     
     func setPlayerInfo() {

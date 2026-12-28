@@ -54,6 +54,12 @@ class TeamModelVC: UIViewController {
         let vc = UIActivityViewController(activityItems: [path], applicationActivities: [])
         self.present(vc, animated: true, completion: nil)
         */
+
+        #if DEBUG
+        if CommandLine.arguments.contains("-snapshot-teamstats") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.checkStatsPressed(self) }
+        }
+        #endif
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {

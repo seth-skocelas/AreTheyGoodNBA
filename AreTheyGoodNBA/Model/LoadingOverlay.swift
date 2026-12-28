@@ -13,27 +13,39 @@ public class LoadingOverlay{
 
 var overlayView = UIView()
 var activityIndicator = UIActivityIndicatorView()
+var label = UILabel()
 
-class var shared: LoadingOverlay {
-    struct Static {
-        static let instance: LoadingOverlay = LoadingOverlay()
+    class var shared: LoadingOverlay {
+        struct Static {
+            static let instance: LoadingOverlay = LoadingOverlay()
+        }
+        return Static.instance
     }
-    return Static.instance
-}
 
     public func showOverlay(view: UIView) {
-
-        overlayView.frame = CGRectMake(0, 0, 80, 80)
-        overlayView.center = view.center
-        overlayView.backgroundColor = UIColor(white: 0x000000, alpha: 0.7)
+        overlayView.frame = view.bounds
+        overlayView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        overlayView.backgroundColor = UIColor.black.withAlphaComponent(0.55)
         overlayView.clipsToBounds = true
-        overlayView.layer.cornerRadius = 10
 
-        activityIndicator.frame = CGRectMake(0, 0, 40, 40)
-        activityIndicator.activityIndicatorViewStyle = .whiteLarge
-        activityIndicator.center = CGPointMake(overlayView.bounds.width / 2, overlayView.bounds.height / 2)
-
+        activityIndicator.activityIndicatorViewStyle = .medium
+        activityIndicator.color = .white
+        activityIndicator.translatesAutoresizingMaskIntoConstraints = false
         overlayView.addSubview(activityIndicator)
+
+        label.text = "Loading…"
+        label.font = Theme.body(14)
+        label.textColor = .white
+        label.translatesAutoresizingMaskIntoConstraints = false
+        overlayView.addSubview(label)
+
+        NSLayoutConstraint.activate([
+            activityIndicator.centerXAnchor.constraint(equalTo: overlayView.centerXAnchor),
+            activityIndicator.centerYAnchor.constraint(equalTo: overlayView.centerYAnchor, constant: -12),
+            label.centerXAnchor.constraint(equalTo: overlayView.centerXAnchor),
+            label.topAnchor.constraint(equalTo: activityIndicator.bottomAnchor, constant: 10),
+        ])
+
         view.addSubview(overlayView)
 
         activityIndicator.startAnimating()

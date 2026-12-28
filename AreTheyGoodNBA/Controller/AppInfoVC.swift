@@ -13,7 +13,16 @@ class AppInfoVC: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
+        view.backgroundColor = Theme.bg
+
+        if let stack = view.subviews.first as? UIStackView {
+            for case let button as UIButton in stack.arrangedSubviews {
+                button.backgroundColor = Theme.accent
+                button.setTitleColor(Theme.accentOn, for: .normal)
+                button.titleLabel?.font = Theme.button(16)
+                button.layer.cornerRadius = 12
+            }
+        }
     }
     
 
