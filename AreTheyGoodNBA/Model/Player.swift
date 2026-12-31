@@ -289,7 +289,7 @@ class Player {
         if (measureType == MeasureType.RegularBase && statDuration == StatDuration.CurrentSeason) {
             
             WebService.instance.playerGroup.enter()
-            WebService.instance.getPlayerSeasonStats(playerID: self.playerID, measureType: measureType) { (currentSeason, allSeasons) in
+            WebService.instance.getPlayerSeasonStats(playerID: self.playerID, season: self.selectedSeason, measureType: measureType) { (currentSeason, allSeasons) in
                 
                 self._currentRegularSeasonTradStats = TradStats(classType: ClassType.Player, statType: measureType, statDuration: statDuration, dict: currentSeason)
                 //print("Test: \(self.currentRegularSeasonTradStats.gamesPlayed), \(self.currentRegularSeasonTradStats.fieldGoalPercent)")
@@ -302,7 +302,7 @@ class Player {
         else if (measureType == MeasureType.PostBase && statDuration == StatDuration.CurrentSeason) {
             
             WebService.instance.playerGroup.enter()
-            WebService.instance.getPlayerSeasonStats(playerID: self.playerID, measureType: measureType) { (currentSeason, allSeasons) in
+            WebService.instance.getPlayerSeasonStats(playerID: self.playerID, season: self.selectedSeason, measureType: measureType) { (currentSeason, allSeasons) in
                 
                 if currentSeason.count != 0 {
                     self._currentPostSeasonTradStats = TradStats(classType: ClassType.Player, statType: measureType, statDuration: statDuration, dict: currentSeason)
@@ -317,7 +317,7 @@ class Player {
         else if (measureType == MeasureType.RegularAdvanced) {
             
             WebService.instance.playerGroup.enter()
-            WebService.instance.getPlayerSeasonStats(playerID: self.playerID, measureType: measureType) { (currentSeason, allSeasons) in
+            WebService.instance.getPlayerSeasonStats(playerID: self.playerID, season: self.selectedSeason, measureType: measureType) { (currentSeason, allSeasons) in
                 
                 self._currentRegularSeasonAdvStats = AdvStats(classType: ClassType.Player, statType: measureType, statDuration: StatDuration.CurrentSeason, dict: currentSeason)
                 //print("Test: \(self.currentRegularSeasonAdvStats.pace), \(self.currentRegularSeasonAdvStats.trueShooting)")
@@ -336,7 +336,7 @@ class Player {
         else if (measureType == MeasureType.PostAdvanced) {
             
             WebService.instance.playerGroup.enter()
-            WebService.instance.getPlayerSeasonStats(playerID: self.playerID, measureType: measureType) { (currentSeason, allSeasons) in
+            WebService.instance.getPlayerSeasonStats(playerID: self.playerID, season: self.selectedSeason, measureType: measureType) { (currentSeason, allSeasons) in
                 
                 if currentSeason.count != 0 {
                     self._currentPostSeasonAdvStats = AdvStats(classType: ClassType.Player, statType: measureType, statDuration: StatDuration.CurrentSeason, dict: currentSeason)

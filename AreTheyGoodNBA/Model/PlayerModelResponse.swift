@@ -133,6 +133,22 @@ class PlayerModelResponse {
         
     }
     
+    func strengthRow() -> (label: String, stat: String, rank: String) {
+        guard !playerModel.inconclusiveData(), minStatScore != rankKeys[0],
+              let rankString = rankDict[maxStatScore] else {
+            return ("", "", "")
+        }
+        return ("Strength", maxStatString, "\(rankString) of \(positionString)")
+    }
+
+    func weaknessRow() -> (label: String, stat: String, rank: String) {
+        guard !playerModel.inconclusiveData(), minStatScore != rankKeys[0],
+              let rankString = rankDict[minStatScore] else {
+            return ("", "", "")
+        }
+        return ("Weakest area", minStatString, "\(rankString) of \(positionString)")
+    }
+
     func thirdLine() -> String {
         
         if minStatScore != rankKeys[0] && !playerModel.inconclusiveData() {

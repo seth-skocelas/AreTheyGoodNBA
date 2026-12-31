@@ -12,6 +12,7 @@ class CardView: UIView {
     let titleLabel = UILabel()
     let contentStack = UIStackView()
     private let hairline = UIView()
+    private var padConstraints: [NSLayoutConstraint] = []
 
     init(title: String? = nil) {
         super.init(frame: .zero)
@@ -48,9 +49,26 @@ class CardView: UIView {
             vstack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Theme.cardPadding),
             vstack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -Theme.cardPadding),
         ])
+        padConstraints = [
+            vstack.topAnchor.constraint(equalTo: topAnchor),
+            vstack.bottomAnchor.constraint(equalTo: bottomAnchor),
+            vstack.leadingAnchor.constraint(equalTo: leadingAnchor),
+            vstack.trailingAnchor.constraint(equalTo: trailingAnchor),
+        ]
+        for c in padConstraints { c.priority = .defaultHigh }
+        NSLayoutConstraint.activate(padConstraints)
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    /// Overrides the card's inner padding (default Theme.cardPadding).
+    func setPadding(_ inset: CGFloat) {
+        padConstraints[0].constant = inset
+        padConstraints[1].constant = -inset
+        padConstraints[2].constant = inset
+        padConstraints[3].constant = -inset
+        padConstraints.forEach { $0.priority = .required }
+    }
 
     func setTitle(_ text: String) {
         titleLabel.text = text

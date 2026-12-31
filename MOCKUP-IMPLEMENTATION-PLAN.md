@@ -29,6 +29,8 @@ Constraint: **every current feature and flow is preserved.** The mockups change 
 
 Navigation architecture stays as-is: all screens are modal-presented (`prepare(for:)` sets `.fullScreen`), back = `dismiss`. The mockups' "‹ Season / ‹ Home / ‹ Verdict / ‹ Back" top-left links replace the existing dismiss buttons as styled text buttons. Do **not** convert to a navigation stack in this overhaul.
 
+Screenshot subjects (user, 2026-12-27): Cooper Flagg (Dallas) and Rafael Castro (Atlanta). Headless picks: `-pickteam-DAL -pick-cooper`; Castro is the default roster[0] pick.
+
 ## Design tokens (extracted from mockups)
 
 | Token | Value | Use |

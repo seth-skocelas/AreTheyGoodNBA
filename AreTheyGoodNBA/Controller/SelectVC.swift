@@ -27,6 +27,14 @@ class SelectVC: UIViewController {
     private let analyzeTeamButton = SecondaryButton(title: "Analyze team")
     private let analyzePlayerButton = PrimaryButton(title: "Analyze player")
     private var filteredRoster: [Player] = []
+    private var lastLoadedSeason: String?
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        if let season = selectedSeason, season != lastLoadedSeason {
+            createLeague()
+        }
+    }
 
     override func viewDidLoad() {
 
@@ -63,9 +71,35 @@ class SelectVC: UIViewController {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { whenRosterReady(action, attempt + 1) }
             }
         }
-        if args.contains("-snapshot-verdict") { whenRosterReady { self.analyzePlayerPressed(self) } }
+        if args.contains("-snapshot-verdict") && !args.contains(where: { $0.hasPrefix("-pick-") }) { whenRosterReady { self.analyzePlayerPressed(self) } }
         if args.contains("-snapshot-teamverdict") { whenRosterReady { self.analyzeTeamPressed(self) } }
         if args.contains("-snapshot-compareverdict") { whenRosterReady { self.analyzePlayerPressed(self) } }
+        if let pick = args.first(where: { $0.hasPrefix("-pick-") }) {
+            let name = pick.dropFirst(6).lowercased()
+            func scan(_ attempt: Int) {
+                if let idx = self.selectedTeam.teamRoster.firstIndex(where: { $0.name.lowercased().contains(name) }) {
+                    self.selectedPlayer = self.selectedTeam.teamRoster[idx]
+                    self.reloadRoster()
+                    self.analyzePlayerPressed(self)
+                    return
+                }
+                if attempt < 40 {
+                    if let next = self.league.teams.first(where: { $0.teamRoster.isEmpty }) {
+                        next.getTeamRoster()
+                    }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { scan(attempt + 1) }
+                }
+            }
+            whenRosterReady {
+                if let pt = args.first(where: { $0.hasPrefix("-pickteam-") }) {
+                    let abbr = String(pt.dropFirst(10))
+                    if let t = self.league.teams.first(where: { $0.teamAbbreviation == abbr }) {
+                        self.teamSelected(t)
+                    }
+                }
+                scan(0)
+            }
+        }
         #endif
 
     }
@@ -197,6 +231,8 @@ class SelectVC: UIViewController {
 
     func createLeague() {
 
+        lastLoadedSeason = selectedSeason
+
         if let season = selectedSeason {
             league = League(selectedSeason: season)
         } else {
@@ -285,18 +321,6 @@ class SelectVC: UIViewController {
 
         }
 
-        if segue.identifier == "toComparePlayerModel" {
-
-            if let destination = segue.destination as? ComparePlayerModelVC {
-
-                destination.modalPresentationStyle = .fullScreen
-                destination.playerOne = comparePlayer
-                destination.playerTwo = selectedPlayer
-
-            }
-
-        }
-
     }
 
 
@@ -325,25 +349,12 @@ class SelectVC: UIViewController {
         selectedPlayer.getAllStats()
         selectedPlayer.setClassTypeImage()
 
-        if (compareMode) {
+        WebService.instance.playerGroup.notify(queue: .main) {
+            LoadingOverlay.shared.hideOverlayView()
+            self.performSegue(withIdentifier: "toPlayerModel", sender: self.selectedPlayer)
+            self.analyzePlayerButton.isEnabled = true
+            self.analyzeTeamButton.isEnabled = true
 
-            WebService.instance.playerGroup.notify(queue: .main) {
-                LoadingOverlay.shared.hideOverlayView()
-                self.performSegue(withIdentifier: "toComparePlayerModel", sender: nil)
-                self.analyzePlayerButton.isEnabled = true
-                self.analyzeTeamButton.isEnabled = true
-                self.changeTeamButton.isHidden = false
-            }
-
-        } else {
-
-            WebService.instance.playerGroup.notify(queue: .main) {
-                LoadingOverlay.shared.hideOverlayView()
-                self.performSegue(withIdentifier: "toPlayerModel", sender: self.selectedPlayer)
-                self.analyzePlayerButton.isEnabled = true
-                self.analyzeTeamButton.isEnabled = true
-
-            }
         }
 
     }
@@ -378,7 +389,7 @@ extension SelectVC: UITableViewDataSource, UITableViewDelegate {
 }
 
 /// Sheet list of teams with checkmark (replaces the 30-team picker wheel).
-private class TeamListSheet: UIViewController, UITableViewDataSource, UITableViewDelegate {
+class TeamListSheet: UIViewController, UITableViewDataSource, UITableViewDelegate {
 
     private let teams: [Team]
     private let selected: Team

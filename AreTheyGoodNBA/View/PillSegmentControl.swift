@@ -56,6 +56,11 @@ class PillSegmentControl: UIView {
         select(i)
     }
 
+    func setTitle(_ title: String, at index: Int) {
+        guard buttons.indices.contains(index) else { return }
+        buttons[index].setTitle(title, for: .normal)
+    }
+
     func select(_ index: Int) {
         selectedIndex = index
         for (i, b) in buttons.enumerated() {

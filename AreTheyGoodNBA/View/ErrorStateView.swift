@@ -14,6 +14,7 @@ class ErrorStateView: UIView {
     private let titleLabel = UILabel()
     private let messageLabel = UILabel()
     private let retryButton = UIButton(type: .system)
+    private let closeButton = UIButton(type: .system)
     private var retry: (() -> Void)?
 
     private init() {
@@ -58,6 +59,16 @@ class ErrorStateView: UIView {
         retryButton.addTarget(self, action: #selector(fireRetry), for: .touchUpInside)
         card.addSubview(retryButton)
 
+        closeButton.setTitle("Close", for: .normal)
+        closeButton.setTitleColor(Theme.textPrimary, for: .normal)
+        closeButton.backgroundColor = Theme.slate
+        closeButton.titleLabel?.font = Theme.button(16)
+        closeButton.layer.cornerRadius = Theme.buttonRadius
+        closeButton.translatesAutoresizingMaskIntoConstraints = false
+        closeButton.heightAnchor.constraint(equalToConstant: 48).isActive = true
+        closeButton.addTarget(self, action: #selector(fireClose), for: .touchUpInside)
+        card.addSubview(closeButton)
+
         NSLayoutConstraint.activate([
             centerXAnchor.constraint(equalTo: centerXAnchor),
             centerYAnchor.constraint(equalTo: centerYAnchor),
@@ -75,7 +86,10 @@ class ErrorStateView: UIView {
             retryButton.topAnchor.constraint(equalTo: messageLabel.bottomAnchor, constant: 16),
             retryButton.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: Theme.cardPadding),
             retryButton.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -Theme.cardPadding),
-            retryButton.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -Theme.cardPadding),
+            closeButton.topAnchor.constraint(equalTo: retryButton.bottomAnchor, constant: 10),
+            closeButton.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: Theme.cardPadding),
+            closeButton.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -Theme.cardPadding),
+            closeButton.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -Theme.cardPadding),
         ])
     }
 
@@ -84,6 +98,10 @@ class ErrorStateView: UIView {
     @objc private func fireRetry() {
         removeFromSuperview()
         retry?()
+    }
+
+    @objc private func fireClose() {
+        removeFromSuperview()
     }
 
     /// Adds the overlay to `view` and pins it to its edges.

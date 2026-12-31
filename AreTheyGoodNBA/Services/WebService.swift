@@ -342,38 +342,38 @@ class WebService {
         
     }
     
-    func getPlayerSeasonStatsURL(playerID: Int, measureType: MeasureType) -> String {
+    func getPlayerSeasonStatsURL(playerID: Int, measureType: MeasureType, season: String) -> String {
         
         
         if measureType == MeasureType.RegularAdvanced {
             
-            return "\(getBaseURL())\(PLAYER_SEASON_STATS)\(SELECTED_SEASON)\(SEASON_TYPE_REGULAR)\(SELECTED_LEAGUE)\(MEASURE_TYPE_ADVANCED)\(PER_MODE_GAME)\(PLUS_MINUS_NO)\(PACE_ADJUST_NO)\(RANK)\(OUTCOME)\(LOCATION)\(MONTH)\(SEASON_SEGMENT)\(DATE_FROM)\(DATE_TO)\(OPPONENT_TEAM_ID)\(VS_CONFERENCE)\(VS_DIVISION)\(GAME_SEGMENT)\(PERIOD)\(LAST_N_GAMES)\(PLAYER_ID)\(playerID)"
+            return "\(getBaseURL())\(PLAYER_SEASON_STATS)Season=\(season)&\(SEASON_TYPE_REGULAR)\(SELECTED_LEAGUE)\(MEASURE_TYPE_ADVANCED)\(PER_MODE_GAME)\(PLUS_MINUS_NO)\(PACE_ADJUST_NO)\(RANK)\(OUTCOME)\(LOCATION)\(MONTH)\(SEASON_SEGMENT)\(DATE_FROM)\(DATE_TO)\(OPPONENT_TEAM_ID)\(VS_CONFERENCE)\(VS_DIVISION)\(GAME_SEGMENT)\(PERIOD)\(LAST_N_GAMES)\(PLAYER_ID)\(playerID)"
             
         }
             
         else if measureType == MeasureType.PostBase {
             
-            return "\(getBaseURL())\(PLAYER_SEASON_STATS)\(SELECTED_SEASON)\(SEASON_TYPE_POST)\(SELECTED_LEAGUE)\(MEASURE_TYPE_BASE)\(PER_MODE_GAME)\(PLUS_MINUS_NO)\(PACE_ADJUST_NO)\(RANK)\(OUTCOME)\(LOCATION)\(MONTH)\(SEASON_SEGMENT)\(DATE_FROM)\(DATE_TO)\(OPPONENT_TEAM_ID)\(VS_CONFERENCE)\(VS_DIVISION)\(GAME_SEGMENT)\(PERIOD)\(LAST_N_GAMES)\(PLAYER_ID)\(playerID)"
+            return "\(getBaseURL())\(PLAYER_SEASON_STATS)Season=\(season)&\(SEASON_TYPE_POST)\(SELECTED_LEAGUE)\(MEASURE_TYPE_BASE)\(PER_MODE_GAME)\(PLUS_MINUS_NO)\(PACE_ADJUST_NO)\(RANK)\(OUTCOME)\(LOCATION)\(MONTH)\(SEASON_SEGMENT)\(DATE_FROM)\(DATE_TO)\(OPPONENT_TEAM_ID)\(VS_CONFERENCE)\(VS_DIVISION)\(GAME_SEGMENT)\(PERIOD)\(LAST_N_GAMES)\(PLAYER_ID)\(playerID)"
             
         }
             
         else if measureType == MeasureType.PostAdvanced {
             
-            return "\(getBaseURL())\(PLAYER_SEASON_STATS)\(SELECTED_SEASON)\(SEASON_TYPE_POST)\(SELECTED_LEAGUE)\(MEASURE_TYPE_ADVANCED)\(PER_MODE_GAME)\(PLUS_MINUS_NO)\(PACE_ADJUST_NO)\(RANK)\(OUTCOME)\(LOCATION)\(MONTH)\(SEASON_SEGMENT)\(DATE_FROM)\(DATE_TO)\(OPPONENT_TEAM_ID)\(VS_CONFERENCE)\(VS_DIVISION)\(GAME_SEGMENT)\(PERIOD)\(LAST_N_GAMES)\(PLAYER_ID)\(playerID)"
+            return "\(getBaseURL())\(PLAYER_SEASON_STATS)Season=\(season)&\(SEASON_TYPE_POST)\(SELECTED_LEAGUE)\(MEASURE_TYPE_ADVANCED)\(PER_MODE_GAME)\(PLUS_MINUS_NO)\(PACE_ADJUST_NO)\(RANK)\(OUTCOME)\(LOCATION)\(MONTH)\(SEASON_SEGMENT)\(DATE_FROM)\(DATE_TO)\(OPPONENT_TEAM_ID)\(VS_CONFERENCE)\(VS_DIVISION)\(GAME_SEGMENT)\(PERIOD)\(LAST_N_GAMES)\(PLAYER_ID)\(playerID)"
             
         }
             
         else { //return RegularBase
             
-            return "\(getBaseURL())\(PLAYER_SEASON_STATS)\(SELECTED_SEASON)\(SEASON_TYPE_REGULAR)\(SELECTED_LEAGUE)\(MEASURE_TYPE_BASE)\(PER_MODE_GAME)\(PLUS_MINUS_NO)\(PACE_ADJUST_NO)\(RANK)\(OUTCOME)\(LOCATION)\(MONTH)\(SEASON_SEGMENT)\(DATE_FROM)\(DATE_TO)\(OPPONENT_TEAM_ID)\(VS_CONFERENCE)\(VS_DIVISION)\(GAME_SEGMENT)\(PERIOD)\(LAST_N_GAMES)\(PLAYER_ID)\(playerID)"
+            return "\(getBaseURL())\(PLAYER_SEASON_STATS)Season=\(season)&\(SEASON_TYPE_REGULAR)\(SELECTED_LEAGUE)\(MEASURE_TYPE_BASE)\(PER_MODE_GAME)\(PLUS_MINUS_NO)\(PACE_ADJUST_NO)\(RANK)\(OUTCOME)\(LOCATION)\(MONTH)\(SEASON_SEGMENT)\(DATE_FROM)\(DATE_TO)\(OPPONENT_TEAM_ID)\(VS_CONFERENCE)\(VS_DIVISION)\(GAME_SEGMENT)\(PERIOD)\(LAST_N_GAMES)\(PLAYER_ID)\(playerID)"
         }
         
         
     }
     
-    func getPlayerSeasonStats(playerID: Int, measureType: MeasureType, completed: @escaping (_ overallSeasonDict: Dictionary<String, AnyObject>,_ playerYearStats: [AnyObject] ) -> ()) {
-        
-        let urlString = getPlayerSeasonStatsURL(playerID: playerID, measureType: measureType)
+    func getPlayerSeasonStats(playerID: Int, season: String, measureType: MeasureType, completed: @escaping (_ overallSeasonDict: Dictionary<String, AnyObject>,_ playerYearStats: [AnyObject] ) -> ()) {
+
+        let urlString = getPlayerSeasonStatsURL(playerID: playerID, measureType: measureType, season: season)
         let queryURL = URL(string: urlString)!
         
         var overallPlayerStatsDict = Dictionary<String, AnyObject>()

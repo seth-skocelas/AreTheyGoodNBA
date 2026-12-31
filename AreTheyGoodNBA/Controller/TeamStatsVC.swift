@@ -2,7 +2,7 @@
 //  TeamStatsVC.swift
 //  AreTheyGoodNBA
 //
-//  Created by Seth Skocelas on 4/1/18.
+//  Created by Seth Skocelas on 4/4/18.
 //  Copyright © 2018 Seth Skocelas. All rights reserved.
 //
 
@@ -10,219 +10,268 @@ import UIKit
 import SVGKit
 
 class TeamStatsVC: UIViewController {
-    
+
     var currentTeam: Team?
     var statDuration: StatDuration?
     var teamStatsTuple: TeamStatsTuple?
 
-    
-    @IBOutlet weak var teamLogo: UIImageView!
-    @IBOutlet weak var teamName: UILabel!
-    @IBOutlet weak var firstInfoLabel: UILabel!
-    @IBOutlet weak var firstInfoValue: UILabel!
-    @IBOutlet weak var secondInfoLabel: UILabel!
-    @IBOutlet weak var secondInfoValue: UILabel!
-    
-    @IBOutlet weak var measureTypeSegment: UISegmentedControl!
-    
-    @IBOutlet weak var regularSeasonStackView: UIStackView!
-    @IBOutlet weak var errorLabel: UILabel!
-    @IBOutlet weak var franchiseStackView: UIStackView!
-    
-    @IBOutlet weak var fieldGoalPercent: UILabel!
-    @IBOutlet weak var threePointPercent: UILabel!
-    @IBOutlet weak var fieldGoalsMade: UILabel!
-    @IBOutlet weak var threePointsMade: UILabel!
-    @IBOutlet weak var fieldGoalAttempts: UILabel!
-    @IBOutlet weak var threePointAttempts: UILabel!
-    @IBOutlet weak var points: UILabel!
-    @IBOutlet weak var rebounds: UILabel!
-    @IBOutlet weak var assists: UILabel!
-    @IBOutlet weak var turnovers: UILabel!
-    @IBOutlet weak var plusMinus: UILabel!
-    @IBOutlet weak var plusMinusLabel: UILabel!
-    
-    @IBOutlet weak var offRating: UILabel!
-    @IBOutlet weak var defRating: UILabel!
-    @IBOutlet weak var netRating: UILabel!
-    @IBOutlet weak var effectiveFG: UILabel!
-    @IBOutlet weak var trueShooting: UILabel!
-    @IBOutlet weak var pace: UILabel!
-    @IBOutlet weak var pie: UILabel!
-    
-    @IBOutlet weak var wins: UILabel!
-    @IBOutlet weak var losses: UILabel!
-    @IBOutlet weak var winPercentage: UILabel!
-    @IBOutlet weak var playoffApperances: UILabel!
-    @IBOutlet weak var divisionTitles: UILabel!
-    @IBOutlet weak var conferenceTitles: UILabel!
-    @IBOutlet weak var leagueTitles: UILabel!
-    
-    
-    
-    
+    private let backLink = BackLinkButton(label: "Back")
+    private let logo = UIImageView()
+    private let teamName = UILabel()
+    private let infoCard = CardView()
+    private let firstInfoRow = StatRow(caption: "")
+    private let secondInfoRow = StatRow(caption: "")
+    private let measurePill = PillSegmentControl(titles: ["Regular season", "Playoffs"])
+    private let statsCard = CardView()
+    private let franchiseCard = CardView()
+
+    private var statRows: [StatRow] = []
+    private var plusMinusRow: StatRow?
+    private var franchiseRows: [StatRow] = []
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+
         currentTeam = teamStatsTuple?.team
         statDuration = teamStatsTuple?.statDuration
 
+        view.backgroundColor = Theme.bg
+        buildLayout()
+
+        measurePill.onSelect = { [weak self] _ in self?.segmentChanged() }
+
         WebService.instance.teamGroup.notify(queue: .main) {
-            
+
             self.setTeamInfo()
             self.setTeamLogo()
-            
+
             if self.statDuration == StatDuration.CurrentSeason {
-                
+
                 self.setTeamSeasonStats()
-                
+
             } else if self.statDuration == StatDuration.Career {
-                
+
                 self.setTeamCareerStats()
-                
+
             }
-            
+
         }
-        
-        /* this is temporary in order to export the players to a .CSV on the device. I might add a separate button for this on the home page in the future
-        let path = NSURL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("CareerPlayerStats.csv")
-        let vc = UIActivityViewController(activityItems: [path], applicationActivities: [])
-        self.present(vc, animated: true, completion: nil)
-        */
+
     }
 
+    private func buildLayout() {
 
-    @IBAction func backButtonPressed(_ sender: Any) {
-        dismiss(animated: false, completion: nil)
+        backLink.action = { [weak self] in self?.dismiss(animated: false, completion: nil) }
+        backLink.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(backLink)
+
+        let scroll = UIScrollView()
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        scroll.showsVerticalScrollIndicator = false
+        view.addSubview(scroll)
+
+        let content = UIStackView()
+        content.axis = .vertical
+        content.spacing = 16
+        content.translatesAutoresizingMaskIntoConstraints = false
+        scroll.addSubview(content)
+
+        let identityRow = UIStackView()
+        identityRow.spacing = 14
+        identityRow.alignment = .center
+        content.addArrangedSubview(identityRow)
+
+        logo.contentMode = .scaleAspectFit
+        logo.translatesAutoresizingMaskIntoConstraints = false
+        logo.widthAnchor.constraint(equalToConstant: 56).isActive = true
+        logo.heightAnchor.constraint(equalToConstant: 56).isActive = true
+        identityRow.addArrangedSubview(logo)
+
+        teamName.font = Theme.display(28)
+        teamName.textColor = Theme.textPrimary
+        teamName.numberOfLines = 1
+        teamName.adjustsFontSizeToFitWidth = true
+        teamName.minimumScaleFactor = 0.6
+        identityRow.addArrangedSubview(teamName)
+
+        content.addArrangedSubview(infoCard)
+        infoCard.contentStack.addArrangedSubview(firstInfoRow)
+        infoCard.contentStack.addArrangedSubview(secondInfoRow)
+
+        content.addArrangedSubview(measurePill)
+
+        content.addArrangedSubview(statsCard)
+
+        let leftCol = UIStackView()
+        leftCol.axis = .vertical
+        leftCol.spacing = 10
+        let rightCol = UIStackView()
+        rightCol.axis = .vertical
+        rightCol.spacing = 10
+        let grid = UIStackView(arrangedSubviews: [leftCol, rightCol])
+        grid.distribution = .fillEqually
+        grid.spacing = 16
+        statsCard.contentStack.addArrangedSubview(grid)
+
+        for caption in ["FG%", "3PT%", "Points", "Rebounds", "Assists", "Turnovers"] {
+            let row = StatRow(caption: caption)
+            statRows.append(row)
+            leftCol.addArrangedSubview(row)
+        }
+        plusMinusRow = StatRow(caption: "Plus/Minus")
+        plusMinusRow?.isHidden = true
+        leftCol.addArrangedSubview(plusMinusRow!)
+        for caption in ["FGM/A", "3PM/A", "eFG%", "TS%", "Off rtg", "Def rtg", "Net rtg", "Pace", "PIE"] {
+            let row = StatRow(caption: caption)
+            statRows.append(row)
+            rightCol.addArrangedSubview(row)
+        }
+
+        content.addArrangedSubview(franchiseCard)
+        for caption in ["Wins", "Losses", "Win %", "Playoff Appearances", "Division Titles", "Conference Titles", "League Titles"] {
+            let row = StatRow(caption: caption)
+            franchiseRows.append(row)
+            franchiseCard.contentStack.addArrangedSubview(row)
+        }
+
+        let guide = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            backLink.topAnchor.constraint(equalTo: guide.topAnchor, constant: 8),
+            backLink.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 8),
+
+            scroll.topAnchor.constraint(equalTo: backLink.bottomAnchor, constant: 12),
+            scroll.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: Theme.margin),
+            scroll.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -Theme.margin),
+            scroll.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -12),
+
+            content.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor),
+            content.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor),
+            content.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor),
+            content.trailingAnchor.constraint(equalTo: scroll.contentLayoutGuide.trailingAnchor),
+            content.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor),
+        ])
     }
-    
-    @IBAction func segmentChanged(_ sender: Any) {
-        setTeamInfo()
-        setTeamSeasonStats()
-    }
-    
+
     func setTeamInfo() {
-        
+
         if let text = currentTeam?.teamName {
             teamName.text = text
         }
-        
+
         if statDuration == StatDuration.Career {
-            
+
             if let text = currentTeam?.startYear {
-                firstInfoLabel.text = "Start Year:"
-                firstInfoValue.text = text
+                firstInfoRow.captionLabel.text = "Start Year"
+                firstInfoRow.setValue(text)
             }
-            
+
             if let number = currentTeam?.gamesPlayed {
-                secondInfoLabel.text = "Games Played:"
-                secondInfoValue.text = "\(number)"
+                secondInfoRow.captionLabel.text = "Games Played"
+                secondInfoRow.setValue("\(number)")
             }
-            
+
         } else {
-            
+
             if let wins = currentTeam?.currentWins, let losses = currentTeam?.currentLosses {
-                firstInfoLabel.text = "Win/Loss:"
-                firstInfoValue.text = "\(wins)-\(losses)"
+                firstInfoRow.captionLabel.text = "Win/Loss"
+                firstInfoRow.setValue("\(wins)-\(losses)")
             }
-            
+
             if let number = currentTeam?.currentRegularSeasonAdvStats.netRating {
-                secondInfoLabel.text = "Net Rating:"
-                secondInfoValue.text = number.oneDecimalString
+                secondInfoRow.captionLabel.text = "Net Rating"
+                secondInfoRow.setValue(number.oneDecimalString)
             }
-            
+
         }
-        
+
     }
-    
+
     func setTeamLogo() {
-        
+
         if let team = currentTeam {
-            self.teamLogo.image = team.image.Image
-            self.teamLogo.isHidden = false
+            self.logo.image = team.image.ImageSet ? team.image.Image : nil
+            self.logo.isHidden = !team.image.ImageSet
         }
-        
+
     }
-    
+
+    func segmentChanged() {
+        setTeamInfo()
+        setTeamSeasonStats()
+    }
+
     func setTeamSeasonStats() {
-        
-        self.franchiseStackView.isHidden = true
-        self.measureTypeSegment.isHidden = false
-        self.regularSeasonStackView.isHidden = false
-        
+
+        self.franchiseCard.isHidden = true
+        self.measurePill.isHidden = false
+        self.statsCard.isHidden = false
+
         var tradStats: TradStats!
         var advStats: AdvStats!
-        
-        if measureTypeSegment.selectedSegmentIndex == 0 {
-            
+
+        if measurePill.selectedIndex == 0 {
+
             tradStats = (currentTeam?.currentRegularSeasonTradStats)!
             advStats = (currentTeam?.currentRegularSeasonAdvStats)!
-            
-        } else if measureTypeSegment.selectedSegmentIndex == 1 {
-            
+
+        } else if measurePill.selectedIndex == 1 {
+
             tradStats = (currentTeam?.currentPostSeasonTradStats)!
             advStats = (currentTeam?.currentPostSeasonAdvStats)!
-            
+
         }
-        
-        if !(tradStats.isEmpty) || !(advStats.isEmpty)  {
-            
-            errorLabel.isHidden = true
-            
-            threePointPercent.text = "\(tradStats.threePointPercent.threeDecimalString)"
-            fieldGoalPercent.text = "\(tradStats.fieldGoalPercent.threeDecimalString)"
-            fieldGoalsMade.text = "\(tradStats.fieldGoalPerMin.threeDecimalString)"
-            threePointsMade.text = "\(tradStats.threePointPerMin.oneDecimalString)"
-            fieldGoalAttempts.text = "\(tradStats.fieldGoalAttempts.oneDecimalString)"
-            threePointAttempts.text = "\(tradStats.threePointAttempts.oneDecimalString)"
-            points.text = "\(tradStats.points.oneDecimalString)"
-            rebounds.text = "\(tradStats.rebounds.oneDecimalString)"
-            assists.text = "\(tradStats.assists.oneDecimalString)"
-            turnovers.text = "\(tradStats.turnovers.oneDecimalString)"
-            
+
+        if !(tradStats.isEmpty) || !(advStats.isEmpty) {
+
+            statRows[0].setValue("\(tradStats.fieldGoalPercent.threeDecimalString)")
+            statRows[1].setValue("\(tradStats.threePointPercent.threeDecimalString)")
+            statRows[2].setValue("\(tradStats.points.oneDecimalString)")
+            statRows[3].setValue("\(tradStats.rebounds.oneDecimalString)")
+            statRows[4].setValue("\(tradStats.assists.oneDecimalString)")
+            statRows[5].setValue("\(tradStats.turnovers.oneDecimalString)")
+            statRows[6].setValue("\(tradStats.fieldGoalPerMin.oneDecimalString)/\(tradStats.fieldGoalAttempts.oneDecimalString)")
+            statRows[7].setValue("\(tradStats.threePointPerMin.oneDecimalString)/\(tradStats.threePointAttempts.oneDecimalString)")
+            statRows[8].setValue("\(advStats.effectiveFG.threeDecimalString)")
+            statRows[9].setValue("\(advStats.trueShooting.threeDecimalString)")
+            statRows[10].setValue("\(advStats.offRating.oneDecimalString)")
+            statRows[11].setValue("\(advStats.defRating.oneDecimalString)")
+            statRows[12].setValue("\(advStats.netRating.oneDecimalString)")
+            statRows[13].setValue("\(advStats.pace.threeDecimalString)")
+            statRows[14].setValue("\(advStats.PIE.threeDecimalString)")
+
             if statDuration == StatDuration.CurrentSeason {
-                plusMinus.isHidden = false
-                plusMinusLabel.isHidden = false
-                plusMinus.text = "\(tradStats.plusMinus.oneDecimalString)"
+                plusMinusRow?.isHidden = false
+                plusMinusRow?.setValue("\(tradStats.plusMinus.oneDecimalString)")
             } else {
-                plusMinus.isHidden = true
-                plusMinusLabel.isHidden = true
+                plusMinusRow?.isHidden = true
             }
-            
-            offRating.text = "\(advStats.offRating.oneDecimalString)"
-            defRating.text = "\(advStats.defRating.oneDecimalString)"
-            netRating.text = "\(advStats.netRating.oneDecimalString)"
-            effectiveFG.text = "\(advStats.effectiveFG.threeDecimalString)"
-            trueShooting.text = "\(advStats.trueShooting.threeDecimalString)"
-            pace.text = "\(advStats.pace.threeDecimalString)"
-            pie.text = "\(advStats.PIE.threeDecimalString)"
-            
-            regularSeasonStackView.isHidden = false
-            
+
         } else {
-            regularSeasonStackView.isHidden = true
-            errorLabel.isHidden = false
+
+            self.statsCard.isHidden = true
+            ErrorStateView.install(in: self.view, title: "No Stats", message: "No stats available for this selection.")
+
         }
     }
-    
+
     func setTeamCareerStats() {
-        
-        self.measureTypeSegment.isHidden = true
-        self.regularSeasonStackView.isHidden = true
-        self.franchiseStackView.isHidden = false
-        
+
+        self.measurePill.isHidden = true
+        self.statsCard.isHidden = true
+        self.franchiseCard.isHidden = false
+
         if let team = currentTeam {
-        
-            wins.text = "\(team.wins)"
-            losses.text = "\(team.losses)"
-            winPercentage.text = "\(team.winPercentage)"
-            playoffApperances.text = "\(team.playoffApperances)"
-            divisionTitles.text = "\(team.divisionTitles)"
-            conferenceTitles.text = "\(team.conferenceTitles)"
-            leagueTitles.text = "\(team.leagueTitles)"
-            
+
+            franchiseRows[0].setValue("\(team.wins)")
+            franchiseRows[1].setValue("\(team.losses)")
+            franchiseRows[2].setValue("\(team.winPercentage)")
+            franchiseRows[3].setValue("\(team.playoffApperances)")
+            franchiseRows[4].setValue("\(team.divisionTitles)")
+            franchiseRows[5].setValue("\(team.conferenceTitles)")
+            franchiseRows[6].setValue("\(team.leagueTitles)")
+
         }
-        
+
     }
 
 }

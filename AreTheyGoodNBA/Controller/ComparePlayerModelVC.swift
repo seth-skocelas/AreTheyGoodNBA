@@ -9,196 +9,304 @@
 import UIKit
 
 class ComparePlayerModelVC: UIViewController {
-    
+
     var playerOne: Player?
     var playerTwo: Player?
 
     var statDuration = StatDuration.CurrentSeason
-    
+
     var oneModel: PlayerModel!
     var twoModel: PlayerModel!
-    
+
     var responseBuilder: CompareModelResponse!
-    
-    @IBOutlet weak var firstModelLine: UILabel!
-    @IBOutlet weak var secondModelLine: UILabel!
-    @IBOutlet weak var thirdModelLine: UILabel!
-    
-    @IBOutlet weak var playerOneImage: UIImageView!
-    @IBOutlet weak var playerOneName: UILabel!
-    @IBOutlet weak var oneYearsPlayed: UILabel!
-    @IBOutlet weak var onePosition: UILabel!
-    @IBOutlet weak var oneSeason: UILabel!
-    
-    @IBOutlet weak var playerTwoImage: UIImageView!
-    @IBOutlet weak var playerTwoName: UILabel!
-    @IBOutlet weak var twoYearsPlayed: UILabel!
-    @IBOutlet weak var twoPosition: UILabel!
-    @IBOutlet weak var twoSeason: UILabel!
-    
-    
-    @IBOutlet weak var segment: UISegmentedControl!
-    
-    @IBOutlet weak var answerLabel: UILabel!
-    
-    
+
+    private let backLink = BackLinkButton(label: "Back")
+    private let oneAvatar = AvatarView(image: nil, initials: "?", ringColor: Theme.accent, size: 64)
+    private let twoAvatar = AvatarView(image: nil, initials: "?", ringColor: Theme.link, size: 64)
+    private let oneName = UILabel()
+    private let twoName = UILabel()
+    private let oneMeta = UILabel()
+    private let twoMeta = UILabel()
+    private let durationPill = PillSegmentControl(titles: ["", "Career"])
+    private let verdictCard = CardView()
+    private let answerLabel = UILabel()
+    private let firstLineLabel = UILabel()
+    private let statsCard = CardView()
+    private let tsOne = UILabel()
+    private let tsTwo = UILabel()
+    private let netOne = UILabel()
+    private let netTwo = UILabel()
+    private let startOverButton = SecondaryButton(title: "Start over")
+    private let checkStatsButton = PrimaryButton(title: "Check stats")
+
     override func viewDidLoad() {
-        
+
         super.viewDidLoad()
-        
+
+        view.backgroundColor = Theme.bg
+        buildLayout()
+
+        durationPill.onSelect = { [weak self] index in self?.segmentChanged(index) }
+        startOverButton.addTarget(self, action: #selector(startOverPressed), for: .touchUpInside)
+        checkStatsButton.addTarget(self, action: #selector(checkStatsPressed(_:)), for: .touchUpInside)
+
         WebService.instance.playerGroup.notify(queue: .main) {
-            
+
             self.setPlayerInfo()
             self.setClassTypeImages()
-            //test code below
-            
+
             if let playerOne = self.playerOne, let playerTwo = self.playerTwo {
                 self.createModel(playerOne: playerOne, playerTwo: playerTwo)
-                
+
                 self.responseBuilder = CompareModelResponse(oneModel: self.oneModel, twoModel: self.twoModel)
+                self.durationPill.setTitle("\(playerOne.selectedSeason)", at: 0)
                 self.displayResult()
-                
+
                 if playerOne.modelPosition != playerTwo.modelPosition {
-                    
+
                     let alert = UIAlertController(title: "Comparing Two Players of Different Positions", message: "Please note that model comparisons may not be as accurate since you are comparing two players of different positions. Please review the stats for yourself to make an educated decision.", preferredStyle: .alert)
-                    
+
                     alert.addAction(UIAlertAction(title: "Ok", style: .default, handler: nil))
-                    
+
                     self.present(alert, animated: true)
-                    
+
                 }
-                
-                //self.model.exportStats(statDuration: StatDuration.CurrentSeason)
-                
+
             }
-            
+
         }
-        
+
+        #if DEBUG
+        if CommandLine.arguments.contains("-snapshot-compteststats") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.checkStatsPressed(self) }
+        }
+        #endif
+
     }
-    
+
+    private func buildLayout() {
+
+        backLink.action = { [weak self] in self?.dismiss(animated: true, completion: nil) }
+        backLink.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(backLink)
+
+        let scroll = UIScrollView()
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        scroll.showsVerticalScrollIndicator = false
+        view.addSubview(scroll)
+
+        let content = UIStackView()
+        content.axis = .vertical
+        content.spacing = 16
+        content.translatesAutoresizingMaskIntoConstraints = false
+        scroll.addSubview(content)
+
+        let avatarsRow = UIStackView()
+        avatarsRow.distribution = .fillEqually
+        avatarsRow.spacing = 20
+        avatarsRow.alignment = .center
+        content.addArrangedSubview(avatarsRow)
+
+        let oneCol = UIStackView()
+        oneCol.axis = .vertical
+        oneCol.spacing = 4
+        oneCol.alignment = .center
+        avatarsRow.addArrangedSubview(oneCol)
+        oneCol.addArrangedSubview(oneAvatar)
+
+        oneName.font = Theme.title(16)
+        oneName.textColor = Theme.textPrimary
+        oneCol.addArrangedSubview(oneName)
+
+        oneMeta.font = Theme.caption(13)
+        oneMeta.textColor = Theme.textSecondary
+        oneCol.addArrangedSubview(oneMeta)
+
+        let twoCol = UIStackView()
+        twoCol.axis = .vertical
+        twoCol.spacing = 4
+        twoCol.alignment = .center
+        avatarsRow.addArrangedSubview(twoCol)
+        twoCol.addArrangedSubview(twoAvatar)
+
+        twoName.font = Theme.title(16)
+        twoName.textColor = Theme.textPrimary
+        twoCol.addArrangedSubview(twoName)
+
+        twoMeta.font = Theme.caption(13)
+        twoMeta.textColor = Theme.textSecondary
+        twoCol.addArrangedSubview(twoMeta)
+
+        content.addArrangedSubview(durationPill)
+
+        verdictCard.backgroundColor = Theme.accent
+        verdictCard.setPadding(24)
+        content.addArrangedSubview(verdictCard)
+
+        answerLabel.font = Theme.display(40)
+        answerLabel.textColor = Theme.accentOn
+        answerLabel.textAlignment = .center
+        verdictCard.contentStack.addArrangedSubview(answerLabel)
+
+        firstLineLabel.font = Theme.title(16)
+        firstLineLabel.textColor = Theme.accentOn
+        firstLineLabel.textAlignment = .center
+        firstLineLabel.numberOfLines = 0
+        verdictCard.contentStack.addArrangedSubview(firstLineLabel)
+
+        content.addArrangedSubview(statsCard)
+
+        tsOne.font = Theme.title(16)
+        tsOne.textColor = Theme.accent
+        let tsCap = UILabel()
+        tsCap.text = "True shooting"
+        tsCap.font = Theme.body(14)
+        tsCap.textColor = Theme.textSecondary
+        tsCap.textAlignment = .center
+        tsTwo.font = Theme.title(16)
+        tsTwo.textColor = Theme.link
+        tsTwo.textAlignment = .right
+        let tsRow = UIStackView(arrangedSubviews: [tsOne, tsCap, tsTwo])
+        tsRow.distribution = .fillEqually
+        statsCard.contentStack.addArrangedSubview(tsRow)
+
+        netOne.font = Theme.title(16)
+        netOne.textColor = Theme.accent
+        let netCap = UILabel()
+        netCap.text = "Net rating"
+        netCap.font = Theme.body(14)
+        netCap.textColor = Theme.textSecondary
+        netCap.textAlignment = .center
+        netTwo.font = Theme.title(16)
+        netTwo.textColor = Theme.link
+        netTwo.textAlignment = .right
+        let netRow = UIStackView(arrangedSubviews: [netOne, netCap, netTwo])
+        netRow.distribution = .fillEqually
+        statsCard.contentStack.addArrangedSubview(netRow)
+
+        let bar = BottomActionBar(left: startOverButton, right: checkStatsButton)
+        view.addSubview(bar)
+        bar.install(in: view)
+
+        let guide = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            backLink.topAnchor.constraint(equalTo: guide.topAnchor, constant: 8),
+            backLink.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 8),
+
+            scroll.topAnchor.constraint(equalTo: backLink.bottomAnchor, constant: 12),
+            scroll.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: Theme.margin),
+            scroll.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -Theme.margin),
+            scroll.bottomAnchor.constraint(equalTo: bar.topAnchor, constant: -12),
+
+            content.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor),
+            content.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor),
+            content.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor),
+            content.trailingAnchor.constraint(equalTo: scroll.contentLayoutGuide.trailingAnchor),
+            content.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor),
+
+            bar.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: Theme.margin),
+            bar.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -Theme.margin),
+        ])
+    }
+
     func setPlayerInfo() {
-        
+
         if let oneText = playerOne?.name, let twoText = playerTwo?.name {
-            
+
             if oneText == twoText {
-                
-                playerOneName.text = playerOne?.seasonFullName
-                playerTwoName.text = playerTwo?.seasonFullName
-                
+
+                oneName.text = playerOne?.seasonFullName
+                twoName.text = playerTwo?.seasonFullName
+
             } else {
-                
-                playerOneName.text = oneText
-                playerTwoName.text = twoText
-                
+
+                oneName.text = oneText
+                twoName.text = twoText
+
             }
-            
+
         }
-        
-        if let text = playerOne?.selectedSeason {
-            oneSeason.text = "\(text)"
-        }
-        
-        if let text = playerTwo?.selectedSeason {
-            twoSeason.text = "\(text)"
-        }
-        
-        if let number =  playerOne?.yearsExperience {
-            oneYearsPlayed.text = "\(number)"
-        }
-        
-        if let number =  playerTwo?.yearsExperience {
-            twoYearsPlayed.text = "\(number)"
-        }
-        
-        if let text =  playerOne?.position {
-            onePosition.text = text
-        }
-        
-        if let text =  playerTwo?.position {
-            twoPosition.text = text
-        }
-        
-        
-    }
-    
-    func setClassTypeImages() {
-        
+
         if let one = playerOne {
-            self.playerOneImage.image = one.image.Image
-            self.playerOneImage.isHidden = false
+            oneMeta.text = "\(one.position.prefix(1)), \(one.yearsExperience) year\(one.yearsExperience == 1 ? "" : "s")"
         }
-        
         if let two = playerTwo {
-            self.playerTwoImage.image = two.image.Image
-            self.playerTwoImage.isHidden = false
+            twoMeta.text = "\(two.position.prefix(1)), \(two.yearsExperience) year\(two.yearsExperience == 1 ? "" : "s")"
         }
-        
+
     }
-    
+
+    func setClassTypeImages() {
+
+        if let one = playerOne {
+            oneAvatar.set(image: one.image.ImageSet ? one.image.Image : nil,
+                          initials: AvatarView.initials(for: one.name))
+        }
+
+        if let two = playerTwo {
+            twoAvatar.set(image: two.image.ImageSet ? two.image.Image : nil,
+                          initials: AvatarView.initials(for: two.name))
+        }
+
+    }
+
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        
+
         if segue.identifier == "toComparePlayerStats" {
-            
+
             if let destination = segue.destination as? ComparePlayerStatsVC {
-                
+
                 destination.modalPresentationStyle = .fullScreen
-        
+
                 destination.playerOne = playerOne
                 destination.playerTwo = playerTwo
                 destination.statDuration = statDuration
-                
+
             }
-                
+
         }
-        
+
         if segue.identifier == "toStartFromCompareModel" {
-            
+
             if let destination = segue.destination as? MainVC {
                 destination.modalPresentationStyle = .fullScreen
                 destination.comparePlayer = nil
                 destination.currentLeague = LeagueName.NBA
             }
-            
+
         }
-        
+
     }
-    
-    @IBAction func segmentChanged(_ sender: Any) {
-        
-        if segment.selectedSegmentIndex == 0 {
+
+    func segmentChanged(_ index: Int) {
+
+        if index == 0 {
             statDuration = StatDuration.CurrentSeason
-        } else if segment.selectedSegmentIndex == 1 {
+        } else if index == 1 {
             statDuration = StatDuration.Career
         }
-        
+
         if let playerOne = self.playerOne, let playerTwo = self.playerTwo {
             self.createModel(playerOne: playerOne, playerTwo: playerTwo)
             self.responseBuilder = CompareModelResponse(oneModel: self.oneModel, twoModel: self.twoModel)
-            //self.model.exportStats(statDuration: statDuration)
         }
-        
+
         displayResult()
-        
+
     }
-    
-    @IBAction func checkStatsPressed(_ sender: Any) {
-        
+
+    @objc func checkStatsPressed(_ sender: Any) {
         WebService.instance.playerGroup.notify(queue: .main) {
             self.performSegue(withIdentifier: "toComparePlayerStats", sender: nil)
         }
-        
     }
-    
-    @IBAction func startOverPressed(_ sender: Any) {
+
+    @objc func startOverPressed() {
         performSegue(withIdentifier: "toStartFromCompareModel", sender: nil)
     }
-    
-    @IBAction func homeButtonPressed(_ sender: Any) {
-        dismiss(animated: true, completion: nil)
-    }
-    
+
     func createModel(playerOne: Player, playerTwo: Player) {
-        
+
         if playerOne.modelPosition == Position.Guard {
             self.oneModel = GuardModel(player: playerOne, statDuration: self.statDuration, isSecondary: false)
         } else if playerOne.modelPosition == Position.GuardForward {
@@ -210,7 +318,7 @@ class ComparePlayerModelVC: UIViewController {
         } else if playerOne.modelPosition == Position.Center {
             self.oneModel = CenterModel(player: playerOne, statDuration: self.statDuration, isSecondary: false)
         }
-        
+
         if playerTwo.modelPosition == Position.Guard {
             self.twoModel = GuardModel(player: playerTwo, statDuration: self.statDuration, isSecondary: false)
         } else if playerTwo.modelPosition == Position.GuardForward {
@@ -222,49 +330,51 @@ class ComparePlayerModelVC: UIViewController {
         } else if playerTwo.modelPosition == Position.Center {
             self.twoModel = CenterModel(player: playerTwo, statDuration: self.statDuration, isSecondary: false)
         }
-        
-        
+
     }
-    
+
     func displayResult() {
-        
 
         setPlayerName()
- 
-        self.firstModelLine.text = responseBuilder.firstLine()
-        self.secondModelLine.text = responseBuilder.secondLine()
-        self.thirdModelLine.text = responseBuilder.thirdLine()
-        
-        
-        
-    }
-    
-    func setPlayerName() {
-        
+
+        self.firstLineLabel.text = responseBuilder.firstLine()
+
         if let one = playerOne, let two = playerTwo {
-            
+            let oneStats = statDuration == StatDuration.CurrentSeason ? one.currentRegularSeasonAdvStats : one.careerRegularSeasonAdvStats
+            let twoStats = statDuration == StatDuration.CurrentSeason ? two.currentRegularSeasonAdvStats : two.careerRegularSeasonAdvStats
+            tsOne.text = oneStats.trueShooting.threeDecimalString
+            tsTwo.text = twoStats.trueShooting.threeDecimalString
+            netOne.text = oneStats.netRating.oneDecimalString
+            netTwo.text = twoStats.netRating.oneDecimalString
+        }
+
+    }
+
+    func setPlayerName() {
+
+        if let one = playerOne, let two = playerTwo {
+
             var oneName = ""
             var twoName = ""
-            
+
             if one == two && one.selectedSeason != two.selectedSeason && statDuration == StatDuration.CurrentSeason {
                 oneName = one.seasonFullName
                 twoName = two.seasonFullName
             } else {
-                oneName = one.name
-                twoName = two.name
+                oneName = one.lastName
+                twoName = two.lastName
             }
-            
+
             if (self.oneModel.statsScore - self.twoModel.statsScore) >= 0.05 {
-                self.answerLabel.text = "\(oneName) > \(twoName)"
+                self.answerLabel.text = "\(oneName)"
             } else if (self.oneModel.statsScore - self.twoModel.statsScore) <= -0.05 {
-                self.answerLabel.text = "\(twoName) > \(oneName)"
+                self.answerLabel.text = "\(twoName)"
             } else {
                 self.answerLabel.text = "\(oneName) = \(twoName)"
             }
-            
+
         }
-        
+
     }
-    
 
 }
