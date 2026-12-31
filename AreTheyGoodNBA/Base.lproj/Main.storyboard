@@ -37,112 +37,13 @@
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="402" height="864"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iLK-yg-Ddj">
-                                <rect key="frame" x="16" y="8" width="51" height="30"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="30" id="wY4-hW-uLx"/>
-                                </constraints>
-                                <state key="normal" title="Season"/>
-                                <connections>
-                                    <action selector="seasonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="RyZ-wQ-id5"/>
-                                </connections>
-                            </button>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="qGS-FJ-KCM">
-                                <rect key="frame" x="0.0" y="58" width="402" height="796"/>
-                                <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select a Team:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BVY-uM-ndg">
-                                        <rect key="frame" x="155" y="0.0" width="92" height="17"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="17" id="CeL-ef-Kcf"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="14"/>
-                                        <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <pickerView tag="1" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2xV-CK-5Xj">
-                                        <rect key="frame" x="41" y="97.666666666666657" width="320" height="199.99999999999997"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="200" id="yFV-0q-j0h"/>
-                                        </constraints>
-                                    </pickerView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select a Player:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pfz-fv-h4W">
-                                        <rect key="frame" x="152.33333333333334" y="378" width="97.333333333333343" height="17"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="17" id="Gvm-Xh-EE9"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="14"/>
-                                        <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <pickerView tag="2" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="v7z-ug-EG9">
-                                        <rect key="frame" x="41" y="475.66666666666663" width="320" height="200"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="200" id="YjH-Aw-Xo2"/>
-                                        </constraints>
-                                    </pickerView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="50" translatesAutoresizingMaskIntoConstraints="NO" id="ykf-A8-2cM">
-                                        <rect key="frame" x="56" y="756" width="290" height="40"/>
-                                        <subviews>
-                                            <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="f2J-Dm-ah7">
-                                                <rect key="frame" x="0.0" y="0.0" width="120" height="40"/>
-                                                <color key="backgroundColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="width" constant="120" id="Wzz-wK-Pw9"/>
-                                                    <constraint firstAttribute="height" constant="40" id="m5b-jB-ocC"/>
-                                                </constraints>
-                                                <state key="normal" title="  Analyze Team  ">
-                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                </state>
-                                                <connections>
-                                                    <action selector="analyzeTeamPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="BLS-Sy-xCn"/>
-                                                </connections>
-                                            </button>
-                                            <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iO7-9S-s8I">
-                                                <rect key="frame" x="170" y="0.0" width="120" height="40"/>
-                                                <color key="backgroundColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" constant="40" id="Px0-FU-tc5"/>
-                                                    <constraint firstAttribute="width" constant="120" id="yu9-vQ-57X"/>
-                                                </constraints>
-                                                <state key="normal" title="  Analyze Player  ">
-                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                </state>
-                                                <connections>
-                                                    <action selector="analyzePlayerPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ECc-Kx-9RH"/>
-                                                </connections>
-                                            </button>
-                                        </subviews>
-                                    </stackView>
-                                </subviews>
-                            </stackView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2017-18" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="16" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="0by-UB-sZG">
-                                <rect key="frame" x="161" y="7" width="80" height="32.333333333333336"/>
-                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
-                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                        </subviews>
+                        
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                        <constraints>
-                            <constraint firstItem="qGS-FJ-KCM" firstAttribute="top" secondItem="iLK-yg-Ddj" secondAttribute="bottom" constant="20" id="DP7-y6-Nt5"/>
-                            <constraint firstItem="0by-UB-sZG" firstAttribute="centerY" secondItem="iLK-yg-Ddj" secondAttribute="centerY" id="F8X-ZF-Iwa"/>
-                            <constraint firstItem="iLK-yg-Ddj" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" constant="16" id="LoO-h0-9SZ"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="qGS-FJ-KCM" secondAttribute="bottom" constant="10" id="Y0h-CK-xUg"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="qGS-FJ-KCM" secondAttribute="trailing" id="dQh-Rv-qlG"/>
-                            <constraint firstItem="qGS-FJ-KCM" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="t08-4e-E3e"/>
-                            <constraint firstItem="0by-UB-sZG" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="xJy-Yz-6H7"/>
-                            <constraint firstItem="iLK-yg-Ddj" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="8" id="xsu-Tb-1jj"/>
-                        </constraints>
+                        
                     </view>
                     <navigationItem key="navigationItem" id="e3I-8f-ccA"/>
                     <connections>
-                        <outlet property="playerButton" destination="iO7-9S-s8I" id="5HU-iu-wpF"/>
-                        <outlet property="playerPicker" destination="v7z-ug-EG9" id="YB2-GD-mb0"/>
-                        <outlet property="seasonLabel" destination="0by-UB-sZG" id="WRt-MR-wrO"/>
-                        <outlet property="teamButton" destination="f2J-Dm-ah7" id="7Yc-jn-I4L"/>
-                        <outlet property="teamPicker" destination="2xV-CK-5Xj" id="nw6-E3-5rs"/>
                         <segue destination="JIg-1S-Brz" kind="show" identifier="toPlayerModel" id="sg8-rB-jNl"/>
                         <segue destination="B3e-PZ-YOz" kind="show" identifier="toTeamModel" id="g8H-5E-RC0"/>
                         <segue destination="2YZ-yM-ew2" kind="show" identifier="toComparePlayerModel" id="NPv-8L-M6a"/>

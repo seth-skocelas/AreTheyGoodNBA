@@ -88,7 +88,7 @@ class ClassTypeImage {
             {
                 return "\(WNBA_LOGO_URL)\(team.teamAbbreviation)\(WNBA_LOGO_INFO_URL)"
             }
-            return "\(BASE_LOGO_URL)\(team.teamAbbreviation)\(LOGO_INFO_URL)"
+            return "https://cdn.nba.com/logos/nba/\(team.teamID)/primary/L/logo.svg"
         }
         return ""
     }
