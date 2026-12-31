@@ -26,6 +26,9 @@ class CheckRow: UITableViewCell {
 
         nameLabel.font = Theme.body(16)
         nameLabel.textColor = Theme.textPrimary
+        nameLabel.numberOfLines = 2
+        nameLabel.adjustsFontSizeToFitWidth = true
+        nameLabel.minimumScaleFactor = 0.5
         nameLabel.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(nameLabel)
 

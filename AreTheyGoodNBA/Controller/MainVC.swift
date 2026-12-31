@@ -50,7 +50,12 @@ class MainVC: UIViewController {
         rosterTable.delegate = self
         rosterTable.register(CheckRow.self, forCellReuseIdentifier: CheckRow.id)
         searchField.addTarget(self, action: #selector(searchChanged), for: .editingChanged)
+        searchField.addTarget(self, action: #selector(searchDone), for: .editingDidEndOnExit)
         changeTeamButton.addTarget(self, action: #selector(changeTeamPressed), for: .touchUpInside)
+
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        tap.cancelsTouchesInView = false
+        view.addGestureRecognizer(tap)
 
         if let player = comparePlayer {
 
@@ -114,7 +119,7 @@ class MainVC: UIViewController {
         headlineLabel.text = "Are they good?"
         headlineLabel.font = Theme.display(48)
         headlineLabel.textColor = Theme.textPrimary
-        headlineLabel.numberOfLines = 1
+        headlineLabel.numberOfLines = 2
         headlineLabel.adjustsFontSizeToFitWidth = true
         headlineLabel.minimumScaleFactor = 0.5
         headlineLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -143,7 +148,7 @@ class MainVC: UIViewController {
         seasonTable.separatorStyle = .none
         seasonTable.translatesAutoresizingMaskIntoConstraints = false
         seasonCard.contentStack.addArrangedSubview(seasonTable)
-        seasonTable.heightAnchor.constraint(equalToConstant: 200).isActive = true
+        seasonTable.heightAnchor.constraint(equalToConstant: comparePlayer != nil ? 104 : 200).isActive = true
 
         teamNameLabel.font = Theme.title(17)
         teamNameLabel.textColor = Theme.textPrimary
@@ -176,6 +181,9 @@ class MainVC: UIViewController {
         view.addSubview(actionButton)
 
         let guide = view.safeAreaLayoutGuide
+        let pillTop = comparePlayer != nil
+            ? leaguePill.topAnchor.constraint(equalTo: headlineLabel.bottomAnchor, constant: 8)
+            : leaguePill.topAnchor.constraint(equalTo: helperLabel.bottomAnchor, constant: 20)
         NSLayoutConstraint.activate([
             appInfoButton.topAnchor.constraint(equalTo: guide.topAnchor, constant: 8),
             appInfoButton.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -4),
@@ -190,10 +198,9 @@ class MainVC: UIViewController {
             helperLabel.leadingAnchor.constraint(equalTo: headlineLabel.leadingAnchor),
             helperLabel.trailingAnchor.constraint(equalTo: headlineLabel.trailingAnchor),
 
-            leaguePill.topAnchor.constraint(equalTo: helperLabel.bottomAnchor, constant: 20),
+            pillTop,
             leaguePill.leadingAnchor.constraint(equalTo: headlineLabel.leadingAnchor),
             leaguePill.trailingAnchor.constraint(equalTo: headlineLabel.trailingAnchor),
-
             seasonLabel.topAnchor.constraint(equalTo: leaguePill.bottomAnchor, constant: 20),
             seasonLabel.leadingAnchor.constraint(equalTo: headlineLabel.leadingAnchor),
 
@@ -273,6 +280,10 @@ class MainVC: UIViewController {
     }
 
     @objc private func searchChanged() { reloadRoster() }
+
+    @objc private func searchDone() { view.endEditing(true) }
+
+    @objc private func dismissKeyboard() { view.endEditing(true) }
 
     private func reloadRoster() {
         let roster = selectedTeam.teamRoster

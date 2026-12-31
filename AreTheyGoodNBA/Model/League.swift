@@ -39,7 +39,21 @@ class League {
             
             var tempTeam: Team
             
-            let finalTeamsArray = self.removeDefunctTeamsFromArray(teamsArray: teamsArray as! [Dictionary<String, AnyObject>])
+            var finalTeamsArray = self.removeDefunctTeamsFromArray(teamsArray: teamsArray as! [Dictionary<String, AnyObject>])
+
+            // The relocated franchise reads as the Connecticut Sun until the 2027 season.
+            if WebService.instance.currentLeague == LeagueName.WNBA && selectedSeason != "2027" {
+                func fullName(_ d: Dictionary<String, AnyObject>) -> String {
+                    return (d["TEAM_CITY"] as? String ?? "") + " " + (d["TEAM_NAME"] as? String ?? "")
+                }
+                finalTeamsArray.removeAll(where: { fullName($0) == "Connecticut Sun" })
+                if let idx = finalTeamsArray.firstIndex(where: { fullName($0).contains("Houston Comets") }) {
+                    finalTeamsArray[idx]["TEAM_NAME"] = "Sun" as AnyObject
+                    finalTeamsArray[idx]["TEAM_CITY"] = "Connecticut" as AnyObject
+                    // The roster endpoint keys the relocated franchise under its current ID, not the franchise-history ID.
+                    finalTeamsArray[idx]["TEAM_ID"] = 1611661322 as AnyObject
+                }
+            }
             
             for (index,team) in finalTeamsArray.enumerated() {
                 

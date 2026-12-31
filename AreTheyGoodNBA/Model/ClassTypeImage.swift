@@ -37,7 +37,8 @@ class ClassTypeImage {
         _team = team
         
         WebService.instance.teamGroup.enter()
-        WebService.instance.getWebImage(urlString: getTeamImageURL(), isSVG: true) { (image) in
+        let logoURL = getTeamImageURL()
+        WebService.instance.getWebImage(urlString: logoURL, isSVG: logoURL.hasSuffix(".svg")) { (image) in
             self._image = image;
             self._imageSet = true
             WebService.instance.teamGroup.leave()
@@ -86,7 +87,7 @@ class ClassTypeImage {
             
             if team.leagueName == LeagueName.WNBA
             {
-                return "\(WNBA_LOGO_URL)\(team.teamAbbreviation)\(WNBA_LOGO_INFO_URL)"
+                return "https://cdn.wnba.com/logos/wnba/\(team.teamID)/primary/L/logo.png"
             }
             return "https://cdn.nba.com/logos/nba/\(team.teamID)/primary/L/logo.svg"
         }

@@ -86,9 +86,13 @@ class ComparePlayerStatsVC: UIViewController {
         oneHeader.font = Theme.title(17)
         oneHeader.textColor = Theme.accent
         oneHeader.textAlignment = .center
+        oneHeader.adjustsFontSizeToFitWidth = true
+        oneHeader.minimumScaleFactor = 0.5
         twoHeader.font = Theme.title(17)
         twoHeader.textColor = Theme.link
         twoHeader.textAlignment = .center
+        twoHeader.adjustsFontSizeToFitWidth = true
+        twoHeader.minimumScaleFactor = 0.5
         headerRow.addArrangedSubview(oneHeader)
         headerRow.addArrangedSubview(UILabel())
         headerRow.addArrangedSubview(twoHeader)

@@ -222,6 +222,25 @@ class Team {
     
     
     init() {}
+
+    static func wnbaAbbreviation(name: String) -> String {
+        if name.contains("Atlanta") { return "ATL" }
+        if name.contains("Chicago") { return "CHI" }
+        if name.contains("Connecticut") || name.contains("Houston") { return "CON" }
+        if name.contains("Dallas") { return "DAL" }
+        if name.contains("Golden State") { return "GSV" }
+        if name.contains("Indiana") { return "IND" }
+        if name.contains("Las Vegas") { return "LAS" }
+        if name.contains("Los Angeles") { return "LVA" }
+        if name.contains("Minnesota") { return "MIN" }
+        if name.contains("New York") { return "NYL" }
+        if name.contains("Phoenix") { return "PHO" }
+        if name.contains("Portland") { return "POR" }
+        if name.contains("Seattle") { return "SEA" }
+        if name.contains("Toronto") { return "TOR" }
+        if name.contains("Washington") { return "WAS" }
+        return "CON"
+    }
     
     init(teamID: Int, teamName: String, teamAbbreviation: String) {
         
@@ -239,7 +258,7 @@ class Team {
             _teamName = "\(teamDict["TEAM_CITY"] ?? "Not" as AnyObject) \(teamDict["TEAM_NAME"] ?? "Available" as AnyObject)"
             
             if leagueName == LeagueName.WNBA {
-                _teamAbbreviation = teamAbbrevaiationWNBAArray[index]
+                _teamAbbreviation = Team.wnbaAbbreviation(name: _teamName ?? "")
             }
             else {
                 _teamAbbreviation = teamAbbrevaiationArray[index]

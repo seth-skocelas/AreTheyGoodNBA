@@ -31,6 +31,9 @@ class ComparePlayerModelVC: UIViewController {
     private let verdictCard = CardView()
     private let answerLabel = UILabel()
     private let firstLineLabel = UILabel()
+    private let sentencesCard = CardView()
+    private let secondLineLabel = UILabel()
+    private let thirdLineLabel = UILabel()
     private let statsCard = CardView()
     private let tsOne = UILabel()
     private let tsTwo = UILabel()
@@ -114,8 +117,10 @@ class ComparePlayerModelVC: UIViewController {
         avatarsRow.addArrangedSubview(oneCol)
         oneCol.addArrangedSubview(oneAvatar)
 
-        oneName.font = Theme.title(16)
+        oneName.font = Theme.title(14)
         oneName.textColor = Theme.textPrimary
+        oneName.adjustsFontSizeToFitWidth = true
+        oneName.minimumScaleFactor = 0.5
         oneCol.addArrangedSubview(oneName)
 
         oneMeta.font = Theme.caption(13)
@@ -129,8 +134,10 @@ class ComparePlayerModelVC: UIViewController {
         avatarsRow.addArrangedSubview(twoCol)
         twoCol.addArrangedSubview(twoAvatar)
 
-        twoName.font = Theme.title(16)
+        twoName.font = Theme.title(14)
         twoName.textColor = Theme.textPrimary
+        twoName.adjustsFontSizeToFitWidth = true
+        twoName.minimumScaleFactor = 0.5
         twoCol.addArrangedSubview(twoName)
 
         twoMeta.font = Theme.caption(13)
@@ -146,6 +153,8 @@ class ComparePlayerModelVC: UIViewController {
         answerLabel.font = Theme.display(40)
         answerLabel.textColor = Theme.accentOn
         answerLabel.textAlignment = .center
+        answerLabel.adjustsFontSizeToFitWidth = true
+        answerLabel.minimumScaleFactor = 0.5
         verdictCard.contentStack.addArrangedSubview(answerLabel)
 
         firstLineLabel.font = Theme.title(16)
@@ -153,6 +162,16 @@ class ComparePlayerModelVC: UIViewController {
         firstLineLabel.textAlignment = .center
         firstLineLabel.numberOfLines = 0
         verdictCard.contentStack.addArrangedSubview(firstLineLabel)
+
+        content.addArrangedSubview(sentencesCard)
+        secondLineLabel.font = Theme.body(15)
+        secondLineLabel.textColor = Theme.textPrimary
+        secondLineLabel.numberOfLines = 0
+        thirdLineLabel.font = Theme.body(15)
+        thirdLineLabel.textColor = Theme.textPrimary
+        thirdLineLabel.numberOfLines = 0
+        sentencesCard.contentStack.addArrangedSubview(secondLineLabel)
+        sentencesCard.contentStack.addArrangedSubview(thirdLineLabel)
 
         content.addArrangedSubview(statsCard)
 
@@ -338,6 +357,8 @@ class ComparePlayerModelVC: UIViewController {
         setPlayerName()
 
         self.firstLineLabel.text = responseBuilder.firstLine()
+        self.secondLineLabel.text = responseBuilder.secondLine()
+        self.thirdLineLabel.text = responseBuilder.thirdLine()
 
         if let one = playerOne, let two = playerTwo {
             let oneStats = statDuration == StatDuration.CurrentSeason ? one.currentRegularSeasonAdvStats : one.careerRegularSeasonAdvStats

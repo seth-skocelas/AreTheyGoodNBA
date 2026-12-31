@@ -46,6 +46,11 @@ class SelectVC: UIViewController {
         backLink.action = { [weak self] in self?.dismiss(animated: true, completion: nil) }
         changeTeamButton.addTarget(self, action: #selector(changeTeamPressed), for: .touchUpInside)
         searchField.addTarget(self, action: #selector(searchChanged), for: .editingChanged)
+        searchField.addTarget(self, action: #selector(searchDone), for: .editingDidEndOnExit)
+
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        tap.cancelsTouchesInView = false
+        view.addGestureRecognizer(tap)
 
         rosterTable.dataSource = self
         rosterTable.delegate = self
@@ -73,8 +78,19 @@ class SelectVC: UIViewController {
         }
         if args.contains("-snapshot-verdict") && !args.contains(where: { $0.hasPrefix("-pick-") }) { whenRosterReady { self.analyzePlayerPressed(self) } }
         if args.contains("-snapshot-teamverdict") { whenRosterReady { self.analyzeTeamPressed(self) } }
+        if args.contains("-snapshot-teamsheet") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { self.changeTeamPressed() }
+        }
+        if let pt = args.first(where: { $0.hasPrefix("-pickteam-") }) {
+            let abbr = String(pt.dropFirst(10))
+            whenRosterReady {
+                if let t = self.league.teams.first(where: { $0.teamAbbreviation == abbr }) {
+                    self.teamSelected(t)
+                }
+            }
+        }
         if args.contains("-snapshot-compareverdict") { whenRosterReady { self.analyzePlayerPressed(self) } }
-        if let pick = args.first(where: { $0.hasPrefix("-pick-") }) {
+        if let pick = args.first(where: { $0.hasPrefix("-pick-") && !$0.hasPrefix("-pickteam-") }) {
             let name = pick.dropFirst(6).lowercased()
             func scan(_ attempt: Int) {
                 if let idx = self.selectedTeam.teamRoster.firstIndex(where: { $0.name.lowercased().contains(name) }) {
@@ -195,7 +211,6 @@ class SelectVC: UIViewController {
         selectedTeam = team
         teamNameLabel.text = team.teamName
         selectedTeam.getTeamRoster()
-
         WebService.instance.teamGroup.notify(queue: .main) {
             if self.selectedTeam.teamRoster.count != 0 {
                 self.selectedPlayer = self.selectedTeam.teamRoster[0]
@@ -218,6 +233,10 @@ class SelectVC: UIViewController {
     @objc private func searchChanged() {
         reloadRoster()
     }
+
+    @objc private func searchDone() { view.endEditing(true) }
+
+    @objc private func dismissKeyboard() { view.endEditing(true) }
 
     private func reloadRoster() {
         let roster = selectedTeam.teamRoster
